@@ -104,6 +104,7 @@ A bot can do these if its roles give it the permission, as a person could.
 | `POST /api/guilds/{guildId}/invites` | Makes an invite. `expiresInMinutes` and `maxUses` may each be null for no limit. | **Create invites** | [CreateInviteRequest](#createinviterequest) | [InviteDto](#invitedto) |
 | `GET /api/guilds/{guildId}/invites` | The invites that still work: all of them with **Manage server**, the bot's own otherwise. | **Create invites** |  | list of [InviteDto](#invitedto) |
 | `DELETE /api/invites/{code}` | Takes an invite back. The bot's own, or anyone's with **Manage server**. |  |  |  |
+| `GET /api/invites/{code}/qr` | An invite's link as a QR code: the squares, for the asker to draw. |  |  | [QrDto](#qrdto) |
 | `POST /api/guilds/{guildId}/roles` | Makes a role. | **Manage roles** | [CreateRoleRequest](#createrolerequest) | [RoleDto](#roledto) |
 | `PATCH /api/roles/{roleId}` | Changes a role. Only roles below the bot's own highest. | **Manage roles** | [UpdateRoleRequest](#updaterolerequest) | [RoleDto](#roledto) |
 | `DELETE /api/roles/{roleId}` | Deletes a role. | **Manage roles** |  |  |
@@ -466,6 +467,15 @@ Everything a message can be sent with. A reply names the message it answers; a m
 | `title` | text, or null |  |
 | `poll` | [NewPollDto](#newpolldto), or null |  |
 | `buttons` | list of [ButtonDto](#buttondto), or null | Up to five buttons under the message. Only a bot's message can have them. |
+
+### QrDto
+
+A QR code as its squares: Size rows of Size, '1' for a dark one, with no margin around it.
+
+| Field | Type | |
+|---|---|---|
+| `size` | number |  |
+| `modules` | text |  |
 
 ### RoleDto
 

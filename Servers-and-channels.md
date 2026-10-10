@@ -9,8 +9,9 @@ private channels, invites and server tags.
 2. Choose **Create my own**. The other two choices are **Join a server**, for an invite link or code, and **Find a
    public server**.
 3. Give it a name and choose who can join:
+   - **Public**: listed for everyone to find and join. This is what is picked unless you change it. A public server
+     cannot have P2P channels.
    - **Private**: only people with an invite.
-   - **Public**: listed for everyone to find and join. A public server cannot have P2P channels.
 4. For a private server, choose the kind:
    - **Standard**: voice and video go through the relay. Nobody sees anyone's IP address.
    - **Hybrid**: text is kept by the server. Voice and video are P2P: people in the voice channel connect straight
@@ -151,6 +152,11 @@ Click the server's name, then **Invite people**. You need the **Create invites**
 The same window lists the **links that still work**, with how often each has been used and when it stops. **Take
 back** ends a link at once; people who already joined with it stay. You see your own links, and someone with
 **Manage server** sees everyone's. A link that has run out or been used up is removed from the list.
+
+Any link can also be had as a **QR code**: press **QR code** beside a new link, or **QR** beside one in the list.
+**QR** chooses how the code is drawn and **Card** puts it on a card with the server's name, whether it is public or
+private, and **P2P** or **Hybrid** if some or all of its channels are P2P. **Save as a picture** saves what you see.
+They are the same choices as for your friend link, and what you pick is remembered for both.
 
 - To invite one person, right-click them, open **Invite to server** and pick the server. They are sent a link in a
   direct message. That link does not run out.
