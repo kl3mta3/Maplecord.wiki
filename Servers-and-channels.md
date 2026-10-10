@@ -1,0 +1,176 @@
+# Servers and channels
+
+A server is where you and your group talk, call and roll. This page covers making one, the kinds of channel, roles,
+private channels, invites and server tags.
+
+## Making a server
+
+1. Press **+** at the bottom of the server list (**Add a server**).
+2. Choose **Create my own**. The other two choices are **Join a server**, for an invite link or code, and **Find a
+   public server**.
+3. Give it a name and choose who can join:
+   - **Private**: only people with an invite.
+   - **Public**: listed for everyone to find and join. A public server cannot have P2P channels.
+4. For a private server, choose the kind:
+   - **Standard**: voice and video go through the relay. Nobody sees anyone's IP address.
+   - **Hybrid**: text is kept by the server. Voice and video are P2P: people in the voice channel connect straight
+     to each other and can find each other's IP address.
+   - **Full P2P**: text, voice and video are all P2P. What is typed is kept only on people's own devices: the
+     server keeps none of it, so someone who was not connected at the time does not get it.
+5. Press **Create**.
+
+A new server starts with a text channel called **general**, a voice channel called **Party**, and three roles:
+**@everyone**, **Moderator** and **Admin**. The kind you chose only decides whether those first two channels are
+P2P. You can add and change channels afterwards, so a server can mix ordinary and P2P channels.
+
+If P2P is new to you, read [P2P](P2P) before choosing Hybrid or Full P2P.
+
+## Server settings
+
+Click the server's name at the top of the channel list and choose **Server settings**. You need a managing
+permission in that server to see it. It has five tabs:
+
+- **Overview**: the icon (PNG, JPEG, GIF or WebP, up to 2 MB), the name, who can join, a description and up to five
+  topics for the list of public servers, and the server tag.
+- **Roles**
+- **Members**
+- **Webhooks**
+- **Bots**
+
+## Making channels
+
+Click the server's name, then **Create channel** or **Create category**. You need the **Manage channels**
+permission.
+
+Choose the kind:
+
+| Kind | What it is |
+|---|---|
+| **# Text** | Ordinary chat. |
+| **☰ Forum** | A list of posts with titles; each has its own thread. |
+| **🖼 Gallery** | Posts are pictures with a title; what is said about one is in its thread. |
+| **🔊 Voice** | Voice, with screen and camera sharing, and a chat beside it. |
+| **Category** | A group that holds channels. |
+
+Then give it a name and, if you like, pick the **Category** it goes in.
+
+Afterwards, drag channels and groups to reorder them, or drop a channel on a group to move it there. Right-click a
+channel for **Rename channel**, **Delete channel**, **Mute channel** and **Who can see it**.
+
+### P2P channels
+
+If you hold the **Create P2P channels** permission and the server is private, the same dialog has a tick box,
+**P2P channel**. Ticked, the channel is a P2P one:
+
+- **P2P text channel**: what is typed in it goes straight between people's apps and is kept only on their own
+  devices; the server keeps none of it.
+- **P2P gallery**: the same, for its pictures, what is said about them and its likes.
+- **P2P voice channel**: people in it connect straight to each other. Only people who allow P2P can join, and each
+  is warned first.
+- **P2P group**: tick the box while making a **Category**. Every channel made in that group is a P2P channel, and
+  only P2P channels can be moved into it.
+
+In every P2P channel, the people connected to it can find each other's IP address, and each person is warned before
+they connect.
+
+Things to know before you make one:
+
+- A text channel, a gallery or a group cannot be switched between P2P and ordinary afterwards.
+- A voice channel can: right-click it and choose **Make it a P2P channel** or **Make it a relayed channel**.
+  Everyone in the call is taken out of it when you do.
+- A forum cannot be a P2P channel.
+- A public server cannot have P2P channels, and a server with P2P channels cannot be made public.
+
+P2P channels are shown in italics with a **P2P** tag. [P2P](P2P) explains what all of this means.
+
+## Roles
+
+**Server settings**, then **Roles**, then **+ New role**. Select the role to give it a name, a colour and its
+permissions, then **Save role**.
+
+To give someone a role, use the **Members** tab, or right-click the person and open **Roles**. You can only hand
+out roles below your own highest one.
+
+**@everyone** is the baseline every member has. The server's owner has every permission and does not use roles.
+
+### Permissions
+
+| Permission | What it allows |
+|---|---|
+| View channels | See channels and read messages |
+| Send messages | |
+| Attach files | Images and uploads |
+| Manage messages | Delete other people's messages |
+| Start rolls | Rolls, need/greed, flips, rock paper scissors, dice |
+| Join voice | |
+| Speak | |
+| Stream | Share a screen or camera |
+| Create invites | |
+| Manage channels | Create, rename and delete channels, and decide who can see them |
+| Manage roles | Only roles below your own |
+| Manage webhooks | |
+| Manage server | Name, icon, bots |
+| Kick members | |
+| Ban members | |
+| Mute members | |
+| Disconnect members | Take someone out of a voice channel. They can join again |
+| Create P2P channels | Make P2P channels, and switch a voice channel between P2P and relayed (also needs Manage channels) |
+| Join P2P channels | Join a P2P voice channel (also needs Join voice, and P2P allowed on their own account) |
+| Use the relay in P2P channels | Connect through the relay there when a direct connection cannot be made, or to keep their address from the others. Without it, P2P channels are direct only |
+| Stream in P2P channels | Share a screen or camera in a P2P channel (also needs Stream) |
+| Wear the server tag | Show this server's tag beside their name |
+| Administrator | Every permission, and sees every channel |
+
+What the three starting roles have:
+
+- **@everyone**: View channels, Send messages, Attach files, Start rolls, Join voice, Speak, Stream, Create invites,
+  Join P2P channels, Use the relay in P2P channels, Wear the server tag.
+- **Moderator**: all of that, plus Manage messages, Kick, Ban, Mute and Disconnect members.
+- **Admin**: Administrator.
+
+## Private channels
+
+Right-click a channel or a group and choose **Who can see it**.
+
+- **Everyone in the server**, except anyone you shut out.
+- **Private**: only the roles and people you let in.
+
+Add roles or people with the dropdown, and set each to **Can see it** or **Cannot see it**.
+
+Someone who cannot see a channel is not shown that it exists. The owner and administrators see every channel. A
+setting on a group applies to every channel in it, unless a channel has been given its own.
+
+## Inviting people
+
+Click the server's name, then **Invite people**. You need the **Create invites** permission.
+
+1. Choose when the link **stops working**: never, or after 30 minutes, 1 hour, 6 hours, 1 day or 7 days.
+2. Choose how many times it **can be used**: any number, or once, 5, 10, 25 or 100 times.
+3. Press **Make a link**. It is copied for you; paste it wherever you like.
+
+The same window lists the **links that still work**, with how often each has been used and when it stops. **Take
+back** ends a link at once; people who already joined with it stay. You see your own links, and someone with
+**Manage server** sees everyone's. A link that has run out or been used up is removed from the list.
+
+- To invite one person, right-click them, open **Invite to server** and pick the server. They are sent a link in a
+  direct message. That link does not run out.
+- Someone with a link opens it, or uses **+**, **Join a server** and pastes the link or code.
+
+Public servers need no invite: people find them under **+**, **Find a public server**.
+
+## A tag for your server
+
+A server tag is a small badge its members can wear beside their names everywhere: a symbol if you like, and up to
+five letters or digits.
+
+1. **Server settings**, **Overview**, **Server tag**. You need **Manage server**.
+2. Press **＋** to choose a symbol, or leave it out.
+3. Type the tag (letters A to Z and digits, up to five).
+4. Press **Save tag**.
+
+- A server needs at least 3 members before it can have a tag. Bots do not count.
+- Members choose to wear it in their own profile editor. Wearing it takes the **Wear the server tag** permission,
+  which everyone has to begin with, so you can keep the tag to certain roles by taking it off **@everyone**.
+- Clicking a tag shows which server it is, with **Join** if the server is public. For a private server, people who
+  are not in it see only the start of its name.
+- The maple leaf, the Maplecord logo and the tag MAPLE are kept for the people who run Maplecord.

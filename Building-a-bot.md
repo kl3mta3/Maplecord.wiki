@@ -1,0 +1,341 @@
+# Building a bot
+
+A bot is an account that a program runs. It joins a server as a member, reads what it is allowed to see, posts,
+and can offer slash commands. This page takes you from nothing to a working bot, then lists what the API offers.
+
+There are two kinds, fixed when the bot is made:
+
+- An **ordinary bot** talks to the Maplecord server. This page is about these.
+- A **P2P bot** connects straight to people's apps in P2P channels and can do nothing else. See
+  [P2P bots](#p2p-bots) at the end.
+
+If all you need is to post messages from another program, a [webhook](#webhooks) is simpler than a bot.
+
+## 1. Make the bot
+
+1. In the app, open **Settings**, then **My bots**.
+2. Type a name and press **Create bot**.
+3. Copy the **Token** and the **Signing secret** now. They are not shown again. Also copy the **Bot ID**.
+
+The token is the bot's password. Keep it out of your code and out of anywhere public. If it leaks, press
+**New token**: the old token and signing secret stop working at once.
+
+You can have up to 25 bots.
+
+## 2. Add it to a server
+
+In **Server settings**, open **Bots**, paste the **Bot ID** and press **Add bot**. This takes the **Manage server**
+permission. Anyone can add a bot whose ID they have been given.
+
+The bot joins as a member. What it may see and do is set with roles, like anyone else: it starts with what
+**@everyone** has, and you can give it more or less.
+
+## 3. A starter bot
+
+This bot answers `!ping` with `pong`, and has one slash command, `/hello`. It needs Node 22 or newer.
+
+```bash
+npm init -y
+npm install @microsoft/signalr
+```
+
+Save this as `bot.mjs`:
+
+```js
+import { HubConnectionBuilder, HttpTransportType, LogLevel } from '@microsoft/signalr'
+
+const server = process.env.MAPLECORD_SERVER // for example https://api.maplecord.app
+const token = process.env.BOT_TOKEN         // the token shown once under Settings, My bots
+const botId = process.env.BOT_ID            // the Bot ID shown under Settings, My bots
+
+// Every request to the server carries the token like this.
+async function api(path, init = {}) {
+  const res = await fetch(server + path, { ...init, headers: { Authorization: 'Bot ' + token, 'Content-Type': 'application/json' } })
+  if (!res.ok) throw new Error(`${init.method ?? 'GET'} ${path}: ${res.status} ${await res.text()}`)
+  return res.status === 204 ? null : res.json()
+}
+
+const me = await api('/api/me')
+
+// Slash commands. This list replaces whatever the bot had before, in every server it is in.
+await api(`/api/applications/${botId}/commands`, {
+  method: 'PUT',
+  body: JSON.stringify([
+    { name: 'hello', description: 'Says hello', options: [{ name: 'name', description: 'Who to greet', type: 0, required: false }] },
+  ]),
+})
+
+// The live connection: this is where messages arrive, and how the bot posts.
+const meta = await (await fetch(server + '/api/meta')).json()
+const hub = new HubConnectionBuilder()
+  .withUrl(server + '/hubs/chat', {
+    accessTokenFactory: () => 'bot:' + token,
+    ...(meta.webSocketsOnly ? { skipNegotiation: true, transport: HttpTransportType.WebSockets } : {}),
+  })
+  .withAutomaticReconnect()
+  .configureLogging(LogLevel.Error)
+  .build()
+
+// Every message in a channel the bot can see.
+hub.on('MessageReceived', async message => {
+  if (message.authorId === me.id || message.kind !== 0) return // not the bot's own, and only ordinary messages
+  if (message.content.trim() === '!ping')
+    await hub.invoke('Post', { channelId: message.channelId, content: 'pong', replyToId: message.id })
+})
+
+// Someone used one of the bot's slash commands. It has 8 seconds to answer.
+hub.on('InteractionCreated', async interaction => {
+  if (interaction.commandName === 'hello') {
+    const who = interaction.args.name ?? interaction.username
+    await hub.invoke('RespondToInteraction', interaction.id, interaction.token, { content: `Hello, ${who}!`, ephemeral: false })
+  }
+})
+
+hub.onreconnected(() => hub.invoke('Ready'))
+await hub.start()
+await hub.invoke('Ready')
+console.log(`Signed in as ${me.username}`)
+```
+
+Run it with the three values in the environment:
+
+```bash
+MAPLECORD_SERVER=https://api.maplecord.app BOT_TOKEN=... BOT_ID=... node bot.mjs
+```
+
+Then type `!ping` or `/hello` in a channel the bot can see.
+
+## How a bot talks to the server
+
+There are two halves, and most bots use both.
+
+- **Requests** for looking things up and for setting the bot up. They go to `https://api.maplecord.app/api/...`
+  with the header `Authorization: Bot <token>`. Bodies and answers are JSON. An error is `{ "error": "..." }` with a
+  matching status code.
+- **A live connection** for everything that happens as it happens: messages arriving, and the bot posting. It is a
+  SignalR connection to `/hubs/chat`, with the access token `bot:<token>`. Microsoft publishes SignalR client
+  libraries for JavaScript, .NET and Java, and there are others for more languages. After connecting, and after
+  every reconnect, call `Ready` before anything else.
+
+There is no request for sending a message. Posting, editing, deleting and reacting are all done over the live
+connection.
+
+IDs are GUIDs. Field names are camelCase. Kinds and types are sent as numbers.
+
+## Reading
+
+| Request | Gives you |
+|---|---|
+| `GET /api/me` | The bot's own account |
+| `GET /api/guilds` | Every server the bot is in, each with its channels, members and roles. Channels are already limited to the ones the bot may see. |
+| `GET /api/guilds/{guildId}` | One server, the same way |
+| `GET /api/channels/{channelId}/messages` | Messages, newest first. `limit` (50 unless given, 200 at most), and `before`, `after` or `around` a message ID. `thread` with a message ID reads that thread. |
+| `GET /api/channels/{channelId}/messages/{messageId}` | One message |
+| `GET /api/channels/{channelId}/pins` | Pinned messages |
+| `GET /api/channels/{channelId}/search?q=...` | Up to 25 matching messages. One search at a time per account. |
+| `GET /api/reactions` | The emoji that can be used as reactions |
+
+A channel's `type` is 0 category, 1 text, 2 voice, 3 direct message, 4 forum, 5 gallery.
+
+## Posting and acting
+
+Call these on the live connection, for example `hub.invoke('Post', {...})`.
+
+| Method | What it does |
+|---|---|
+| `SendMessage(channelId, content, attachmentIds)` | Posts a message. `attachmentIds` may be null. |
+| `Post({ channelId, content, attachmentIds, replyToId, threadId, title, poll })` | Posts with more choices: a reply, a message in a thread, a titled post in a forum or gallery, or a poll. Only `channelId` and `content` are needed. |
+| `EditMessage(messageId, content, title)` | Edits one of the bot's own messages |
+| `DeleteMessage(messageId)` | Deletes one of its own, or someone else's with **Manage messages** |
+| `React(messageId, emoji, on)` | Adds or removes a reaction |
+| `Pin(messageId, on)` | Pins or unpins. Needs **Manage messages**. |
+| `SetTyping(channelId)` | Shows the bot as typing |
+| `RespondToInteraction(interactionId, token, { content, embeds, ephemeral })` | Answers a slash command |
+
+A message can be up to 4000 characters. Posting needs **Send messages** in that channel.
+
+**To post a file**, upload it first with `POST /api/channels/{channelId}/attachments` as `multipart/form-data`. The
+answer has an `id`; pass it in `attachmentIds`. This needs **Attach files**.
+
+## What arrives
+
+Register a handler for each event you care about with `hub.on(name, handler)`. A bot only receives events for
+channels it can see.
+
+| Event | When |
+|---|---|
+| `MessageReceived(message)` | A message was posted in a channel |
+| `ThreadMessage(message)` | A message was posted in a thread. These do not arrive as `MessageReceived`. |
+| `MessageEdited(channelId, messageId, content, title, editedAt)` | A message was edited |
+| `MessageDeleted(channelId, messageId)` | A message was deleted |
+| `ReactionChanged(channelId, messageId, emoji, userId, on, count)` | A reaction was added or removed |
+| `InteractionCreated(interaction)` | Someone used one of the bot's slash commands |
+| `MemberJoined(guildId, member)`, `MemberLeft(guildId, userId)` | Someone joined or left a server the bot is in |
+| `ChannelCreated`, `ChannelUpdated`, `ChannelDeleted` | A channel changed |
+| `PermissionsChanged(guildId)` | What the bot may see or do there changed. Read the server again. |
+
+The fields of a message you will use most: `id`, `channelId`, `authorId`, `authorName`, `content`, `createdAt`,
+`kind`, `attachments`, `replyTo`, `threadId`, `webhookId`.
+
+`kind` says what sort of message it is: 0 an ordinary message, 1 a system notice, 2 a roll, 3 a coin flip, 4 from a
+webhook, 5 a bot's answer to a slash command, 6 rock paper scissors, 7 dice, 8 a file offer, 9 a call.
+
+A bot that replies to messages should ignore its own (`authorId` is the bot's ID) and usually anything whose `kind`
+is not 0, or it can end up answering itself or another bot for ever.
+
+## Slash commands
+
+### Registering
+
+Send the whole list in one request. It replaces what was there.
+
+- `PUT /api/applications/{botId}/commands` for every server the bot is in.
+- `PUT /api/applications/{botId}/guilds/{guildId}/commands` for one server.
+
+```json
+[
+  {
+    "name": "weather",
+    "description": "Today's weather somewhere",
+    "options": [
+      { "name": "city", "description": "Which city", "type": 0, "required": true },
+      { "name": "units", "description": "Which units", "type": 0, "required": false,
+        "choices": [{ "name": "Celsius", "value": "c" }, { "name": "Fahrenheit", "value": "f" }] }
+    ]
+  }
+]
+```
+
+Option `type`: 0 text, 1 whole number, 2 true or false, 3 a person, 4 a channel, 5 a number.
+
+Limits: 50 commands for each of those two lists, 25 options a command. Names are lower-case letters, digits, `_`
+and `-`, up to 32 characters. Descriptions are 1 to 200 characters.
+
+### How people use them
+
+Someone types `/weather city:Paris` in a channel. Values with spaces go in quotes: `city:"New York"`. With no
+`name:` in front, what they typed goes to the first required option, or to the first option if none is required.
+
+Maplecord's own commands (`/roll`, `/need`, `/dice`, `/flip`, `/rps` and their relatives) come first, so do not give
+a command one of those names. Slash commands work in server channels, not in direct messages or P2P channels.
+
+### Answering
+
+The bot receives `InteractionCreated` with:
+
+`id`, `token`, `commandName`, `guildId`, `channelId`, `userId`, `username`, and `args`, the options as text keyed by
+name. The server has already checked that required options are there and that each value fits its type.
+
+Answer once with `RespondToInteraction(id, token, { content, embeds, ephemeral })`.
+
+- `ephemeral: true` shows the answer only to whoever used the command, and it is not kept.
+- `embeds` takes the same cards as a webhook; see below.
+- **Answer within 8 seconds.** After that the person is told the command did not get a response. A late answer is
+  still posted for up to 15 minutes.
+
+### Without a live connection
+
+A bot does not have to stay connected. Under **Settings**, **My bots**, give the bot a **web address to send its
+slash commands to**. When the bot is not connected, each use of a command is sent there as a `POST` with the same
+fields as above, as JSON. The address has to be `https` and reachable from the internet.
+
+Check that the request is really from Maplecord before trusting it. It carries two headers:
+
+- `X-Maplecord-Timestamp`: the time, in seconds.
+- `X-Maplecord-Signature`: `sha256=` followed by the HMAC-SHA256, in lower-case hex, of the timestamp, a full stop
+  and the exact body, keyed with the bot's signing secret.
+
+```js
+import { createHmac, timingSafeEqual } from 'node:crypto'
+
+function fromMaplecord(rawBody, headers, signingSecret) {
+  const expected = 'sha256=' + createHmac('sha256', signingSecret).update(headers['x-maplecord-timestamp'] + '.' + rawBody).digest('hex')
+  const given = headers['x-maplecord-signature'] ?? ''
+  return given.length === expected.length && timingSafeEqual(Buffer.from(given), Buffer.from(expected))
+}
+```
+
+Answer by sending `{ "content": "...", "ephemeral": false }` to `POST /api/interactions/{id}/{token}`. That request
+needs no `Authorization` header; the token in the address is what allows it, once.
+
+## Webhooks
+
+A webhook is an address that posts a message into one channel when something sends JSON to it. Nothing has to stay
+running, and no bot is needed.
+
+**Make one:** **Server settings**, **Webhooks**, type the name it will post as, choose a text channel and press
+**Create webhook**. Copy the address now; it is not shown again. This takes the **Manage webhooks** permission.
+**New address** replaces it if it leaks.
+
+**Post to it:**
+
+```bash
+curl -X POST "https://api.maplecord.app/api/webhooks/<id>/<token>" \
+  -H "Content-Type: application/json" \
+  -d '{"content": "Build finished"}'
+```
+
+What the body can hold:
+
+| Field | |
+|---|---|
+| `content` | The text, up to 4000 characters |
+| `username` | A name to post as this once, in place of the webhook's own |
+| `avatarUrl` | A picture to post with this once |
+| `embeds` | Up to 10 cards |
+
+Either `content` or `embeds` has to be there. An embed is a card with any of:
+
+```json
+{
+  "title": "Version 1.2.3",
+  "description": "All tests passed.",
+  "url": "https://example.com/builds/123",
+  "color": 3107839,
+  "fields": [{ "name": "Took", "value": "4 minutes", "inline": true }],
+  "image": { "url": "https://example.com/chart.png" },
+  "footer": { "text": "build server" }
+}
+```
+
+`color` is a number: the colour `#2f6bff` is `0x2f6bff`, which is 3107839. A title can be 256 characters, a
+description 2048, and a card can have 25 fields. Up to 4 pictures a message are shown; the Maplecord server fetches
+each one and serves its own copy, so nobody's app loads anything from another site.
+
+Limits: 15 webhooks a channel, and 30 posts a minute for each webhook. Past that the answer is `429`.
+
+## Limits
+
+| What | Limit | When you pass it |
+|---|---|---|
+| Requests | 600 a minute for each bot | `429`, with a `Retry-After` header saying how many seconds to wait |
+| Posting, editing, reacting, pinning and voting, together | 10 in any 10 seconds | The call fails with "You are doing that too fast" |
+| Other calls on the live connection | 800 in any 10 seconds | The same |
+| Uploads | An hourly allowance for each account, and a largest file size the server sets | `429` or `413` |
+| One message over the live connection | 128 KB | |
+
+Bots have the same limits as people. Build in a pause and try again when you are told to slow down.
+
+## What a bot cannot do
+
+- Be in a P2P channel, or read or post anything there.
+- Use slash commands itself.
+- Be someone's friend, be called, or be sent a direct message.
+- Join a public server by itself. Someone with **Manage server** adds it.
+- Make or manage other bots, link accounts, or wear a server tag.
+
+If the person who made a bot is suspended, the bot stops working. If they delete their account, their bots go with
+it.
+
+## P2P bots
+
+A P2P bot is made by ticking **Make it a P2P bot** when you create it. That cannot be changed afterwards.
+
+- It can only be added to private servers, and is then let into P2P channels one at a time: right-click a P2P
+  channel, open **P2P bots** and tick it.
+- It connects straight to people's apps there. Each person is asked before their app connects to it, because
+  whoever runs the bot can then find their IP address. It is never reached through the relay.
+- It has no slash commands and cannot read or post in ordinary channels.
+
+Writing one from scratch means speaking the same app-to-app protocol the Maplecord app does. The one P2P bot that
+exists today is the archive bot: see [Keeping your own history](Keeping-your-own-history).

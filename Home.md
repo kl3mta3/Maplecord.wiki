@@ -1,1 +1,31 @@
-Welcome to the Maplecord wiki!
+# Maplecord
+
+Chat, voice and loot rolling for game groups. There is a desktop app for Windows, and the same thing runs in a
+browser.
+
+**No ID verification. No face scans. No password database.** You sign in through a service you already use, and
+Maplecord never asks for a password.
+
+## Using Maplecord
+
+- [Customising your profile](Customising-your-profile): names, colours, pictures, decorations, effects, server tags
+  and linked accounts.
+- [Servers and channels](Servers-and-channels): making a server, the kinds of channel, roles, private channels and
+  invites.
+- [P2P](P2P): what it is, how it works, what it costs you in privacy, and how to make P2P channels.
+- [What we keep, what we don't, and why](What-we-keep).
+
+## Making things
+
+- [Designing animations and pictures](Designing-animations): the limits, and how to design decorations, profile
+  effects and banners so they look right.
+- [Building a bot](Building-a-bot): making a bot, connecting it, sending messages, slash commands and webhooks.
+- [Keeping your own history](Keeping-your-own-history): P2P channels plus an archive bot you host, so your group's
+  history lives on machines you control and the Maplecord server only makes the connections.
+
+## Getting the app
+
+Download it from [maplecord.app](https://maplecord.app), or press "Open in your browser" there. On a phone it can be
+added to the home screen.
+
+The app is open source: [github.com/kl3mta3/Maplecord](https://github.com/kl3mta3/Maplecord).

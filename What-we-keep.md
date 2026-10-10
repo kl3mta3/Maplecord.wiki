@@ -1,0 +1,59 @@
+# What we keep, what we don't, and why
+
+Maplecord is free and runs on a small server with limited storage. We are more interested in letting go of your data
+than holding on to it. This page lists what the Maplecord server stores about you, what it never has, and the reason
+for each.
+
+## What the server keeps
+
+| What | Why |
+|---|---|
+| **Your email address**, handed over by the service you sign in with | Account notices and support. Nobody else is shown it. You can give a different address to be written to in Settings; the one from your sign-in is kept too. |
+| **Which service you signed in with**, and your account's ID there | So the same sign-in opens the same Maplecord account next time. If you add another way to sign in, the same is kept for that one. |
+| **Your profile**: names, about me, pronouns, colours, picture, banner, the decoration and effect you wear | So other people can see it, on every device. |
+| **Your friends, the servers you are in, your roles and nicknames, and your settings that follow you** | These are what you will ask for again the next time you open the app, on any device. |
+| **Messages and files you post in ordinary channels and direct messages** | For every device you use, and for anyone who was offline when something was sent. Message text is encrypted where it is stored. |
+| **Accounts you link** (Settings, Connections): that account's name and ID | So its name can show on your profile. Both are encrypted, the server keeps no access to that account, and unlinking removes both. A Battle.net name is removed by itself after 30 days unless you link it again. |
+| **Your roll totals**: how many rolls, what they add up to, how many were a 100 or a 1, wins and losses | So they follow you to every device. Only you are shown them. |
+| **Your friend link** | So the address and QR code you handed out keep working until you make a new one. |
+
+## How long
+
+- **Uploaded files** are cleared off the server after 30 days. The message stays, and says a file was there.
+- **Profile pictures, banners and your own animations** are replaced when you upload a new one; the old file is
+  deleted.
+- **Everything else** is kept until you remove it or delete your account.
+
+## What the server never has
+
+- **Your password.** You sign in at Google, GitHub or another service, in your browser. The app never sees a
+  password and the server never stores one.
+- **Your ID or your face.** There is no ID check and no face scan.
+- **Voice, video and screen sharing.** They are encrypted by your app before they leave it. The relay or stream
+  server that carries them cannot hear or see them, and nothing is recorded.
+- **Anything posted in a P2P channel.** Messages and files there go straight between people's apps and are kept only
+  on their own devices. See [P2P](P2P).
+- **Files sent straight to a friend** with the ⇄ button.
+
+No ads. No trackers. The app loads nothing from anyone but the Maplecord server you are signed in to.
+
+## What stays on your own device
+
+- The desktop app keeps its own copy of pictures and videos it has shown, up to 2 GB with the oldest removed first,
+  so they still show after the server has cleared them.
+- The history of P2P channels you are in, encrypted.
+- Settings that belong to the device: sound, theme, which microphone, and so on.
+
+## Leaving
+
+You can delete your account yourself, in Settings under My account. Your profile, your sign-in, your friends and the
+servers you own go with it. What you wrote in other people's servers stays, shown as written by "Deleted user".
+
+**One thing nobody can undo:** anything removed from the server can still exist in any app that had already seen or
+downloaded it.
+
+## Other people's servers
+
+All of this describes the Maplecord server at maplecord.app. If you sign in to a Maplecord server that someone else
+runs, what it keeps and for how long is up to whoever runs it, for example a different time before uploaded files
+are cleared.
