@@ -99,9 +99,9 @@ out roles below your own highest one.
 | Permission | What it allows |
 |---|---|
 | View channels | See channels and read messages |
-| Send messages | |
+| Send messages | Also needed to edit what you posted before |
 | Attach files | Images and uploads |
-| Manage messages | Delete other people's messages |
+| Manage messages | Delete other people's messages, and the results of rolls, flips and rock paper scissors |
 | Start rolls | Rolls, need/greed, flips, rock paper scissors, dice |
 | Join voice | |
 | Speak | |

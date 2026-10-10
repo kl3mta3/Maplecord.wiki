@@ -390,9 +390,9 @@ Limits: 15 webhooks a channel, and 30 posts a minute for each webhook. Past that
 | What | Limit | When you pass it |
 |---|---|---|
 | Requests | 600 a minute for each bot | `429`, with a `Retry-After` header saying how many seconds to wait |
-| Posting, editing, reacting, pinning and voting over the live connection, together | 10 in any 10 seconds | The call fails with "You are doing that too fast" |
+| Posting, editing, reacting, pinning and voting over the live connection, together | 10 in any 10 seconds for the bot, however many connections it has open | The call fails with "You are doing that too fast" |
 | Posting with one request | 10 in any 10 seconds, counted apart from the above | `429`, with a `Retry-After` header |
-| Other calls on the live connection | 800 in any 10 seconds | The same |
+| Other calls on the live connection | 800 in any 10 seconds on each connection | The same |
 | Uploads | An hourly allowance for each account, and a largest file size the server sets | `429` or `413` |
 | One message over the live connection | 128 KB | |
 
