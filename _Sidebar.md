@@ -9,4 +9,5 @@
 **Making things**
 - [Designing animations](Designing-animations)
 - [Building a bot](Building-a-bot)
+- [API reference](API-reference)
 - [Keeping your own history](Keeping-your-own-history)

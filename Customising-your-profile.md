@@ -20,7 +20,7 @@ you press **Save changes**.
 
 | Field | What it is | Limit |
 |---|---|---|
-| **Display name** | What people see. Your username (@name) never changes. | 32 characters |
+| **Display name** | What people see. Your username (@name) is the one you chose when you signed up: you cannot change it, though whoever runs the server can. | 32 characters |
 | **Pronouns** | Optional. | 40 characters |
 | **About me** | A few lines about you. | 190 characters |
 | **Picture** | PNG, JPEG, WebP or an animated GIF. | 2 MB |

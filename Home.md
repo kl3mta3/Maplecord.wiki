@@ -20,6 +20,7 @@ Maplecord never asks for a password.
 - [Designing animations and pictures](Designing-animations): the limits, and how to design decorations, profile
   effects and banners so they look right.
 - [Building a bot](Building-a-bot): making a bot, connecting it, sending messages, slash commands and webhooks.
+- [API reference](API-reference): every request, call, event and field a bot can use.
 - [Keeping your own history](Keeping-your-own-history): P2P channels plus an archive bot you host, so your group's
   history lives on machines you control and the Maplecord server only makes the connections.
 

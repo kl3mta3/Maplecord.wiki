@@ -8,7 +8,7 @@ for each.
 
 | What | Why |
 |---|---|
-| **Your email address**, handed over by the service you sign in with | Account notices and support. Nobody else is shown it. You can give a different address to be written to in Settings; the one from your sign-in is kept too. |
+| **Your email address**, handed over by the service you sign in with | Account notices and support. Only whoever runs the server can see it. You can give a different address to be written to in Settings; the one from your sign-in is kept too. |
 | **Which service you signed in with**, and your account's ID there | So the same sign-in opens the same Maplecord account next time. If you add another way to sign in, the same is kept for that one. |
 | **Your profile**: names, about me, pronouns, colours, picture, banner, the decoration and effect you wear | So other people can see it, on every device. |
 | **Your friends, the servers you are in, your roles and nicknames, and your settings that follow you** | These are what you will ask for again the next time you open the app, on any device. |
@@ -43,6 +43,17 @@ No ads. No trackers. The app loads nothing from anyone but the Maplecord server 
   so they still show after the server has cleared them.
 - The history of P2P channels you are in, encrypted.
 - Settings that belong to the device: sound, theme, which microphone, and so on.
+
+## What whoever runs the server can do
+
+- **Look into any server.** They join it from the admin panel for an hour at a time, with every permission. It is
+  not hidden: they are in the member list for as long as they are there, and each visit is logged. While there they
+  can read what the server keeps, delete posts and manage members. They cannot delete the server or hand it to
+  someone else.
+- **P2P channels are not kept on the server**, so there is nothing of them to read there. Anyone who connects to a
+  P2P channel, an admin on a visit included, is handed its history by the apps already connected, as any member is.
+- **Put an account right.** They can change a username, remove a display name or a nickname, and set the email
+  address an account is written to. They can also suspend or delete an account.
 
 ## Leaving
 

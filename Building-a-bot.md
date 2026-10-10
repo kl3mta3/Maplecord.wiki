@@ -1,7 +1,8 @@
 # Building a bot
 
 A bot is an account that a program runs. It joins a server as a member, reads what it is allowed to see, posts,
-and can offer slash commands. This page takes you from nothing to a working bot, then lists what the API offers.
+and can offer slash commands. This page takes you from nothing to a working bot, then goes through what the API
+offers. Every request, call, event and field is listed in the [API reference](API-reference).
 
 There are two kinds, fixed when the bot is made:
 
@@ -9,7 +10,8 @@ There are two kinds, fixed when the bot is made:
 - A **P2P bot** connects straight to people's apps in P2P channels and can do nothing else. See
   [P2P bots](#p2p-bots) at the end.
 
-If all you need is to post messages from another program, a [webhook](#webhooks) is simpler than a bot.
+If all you need is to post messages from another program, a [webhook](#webhooks) is simpler than a bot, and a bot
+can post with [one request](#posting-with-one-request) without staying connected.
 
 ## 1. Make the bot
 
@@ -117,10 +119,36 @@ There are two halves, and most bots use both.
   libraries for JavaScript, .NET and Java, and there are others for more languages. After connecting, and after
   every reconnect, call `Ready` before anything else.
 
-There is no request for sending a message. Posting, editing, deleting and reacting are all done over the live
-connection.
+A message can be posted either way: with one request, or over the live connection. Editing, deleting and reacting
+are done over the live connection.
 
 IDs are GUIDs. Field names are camelCase. Kinds and types are sent as numbers.
+
+## Posting with one request
+
+`POST /api/channels/{channelId}/messages` posts a message. Nothing has to stay connected, so it works from any
+language, a scheduled job, or a terminal:
+
+```bash
+curl -X POST "https://api.maplecord.app/api/channels/<channel id>/messages"   -H "Authorization: Bot <token>"   -H "Content-Type: application/json"   -d '{"content": "Backup finished"}'
+```
+
+The answer is the message that was posted, with status `201`. The body can hold:
+
+| Field | |
+|---|---|
+| `content` | The text, up to 4000 characters |
+| `replyToId` | The ID of a message this one answers |
+| `threadId` | The ID of the message whose thread this goes in |
+| `attachmentIds` | Files uploaded beforehand (see below) |
+| `title` | For a post in a forum or a gallery, which needs one |
+| `poll` | `{ "options": ["Yes", "No"], "multi": false, "hours": 24 }`, with `content` as the question |
+| `buttons` | Up to five [buttons](#buttons) under the message |
+
+It follows the same rules as posting from the app: the bot needs **Send messages** in that channel, and it does not
+work in a P2P channel. To find a channel's ID, read `GET /api/guilds`: each server there lists its channels.
+
+A bot may post 10 messages in any 10 seconds this way. Past that the answer is `429` with a `Retry-After` header.
 
 ## Reading
 
@@ -150,7 +178,7 @@ Call these on the live connection, for example `hub.invoke('Post', {...})`.
 | `React(messageId, emoji, on)` | Adds or removes a reaction |
 | `Pin(messageId, on)` | Pins or unpins. Needs **Manage messages**. |
 | `SetTyping(channelId)` | Shows the bot as typing |
-| `RespondToInteraction(interactionId, token, { content, embeds, ephemeral })` | Answers a slash command |
+| `RespondToInteraction(interactionId, token, { content, embeds, ephemeral, buttons })` | Answers a slash command or a button press |
 
 A message can be up to 4000 characters. Posting needs **Send messages** in that channel.
 
@@ -169,7 +197,7 @@ channels it can see.
 | `MessageEdited(channelId, messageId, content, title, editedAt)` | A message was edited |
 | `MessageDeleted(channelId, messageId)` | A message was deleted |
 | `ReactionChanged(channelId, messageId, emoji, userId, on, count)` | A reaction was added or removed |
-| `InteractionCreated(interaction)` | Someone used one of the bot's slash commands |
+| `InteractionCreated(interaction)` | Someone used one of the bot's slash commands, or pressed one of its buttons |
 | `MemberJoined(guildId, member)`, `MemberLeft(guildId, userId)` | Someone joined or left a server the bot is in |
 | `ChannelCreated`, `ChannelUpdated`, `ChannelDeleted` | A channel changed |
 | `PermissionsChanged(guildId)` | What the bot may see or do there changed. Read the server again. |
@@ -258,6 +286,59 @@ function fromMaplecord(rawBody, headers, signingSecret) {
 Answer by sending `{ "content": "...", "ephemeral": false }` to `POST /api/interactions/{id}/{token}`. That request
 needs no `Authorization` header; the token in the address is what allows it, once.
 
+## Buttons
+
+A bot's message can have up to five buttons under it. When someone presses one, the bot is told who pressed which,
+and answers the way it answers a slash command.
+
+**Putting buttons on a message.** Add `buttons` when posting, with one request or over the live connection, or
+when answering a slash command:
+
+```json
+{
+  "content": "Ready check for tonight",
+  "buttons": [
+    { "id": "yes", "label": "I am ready", "style": 1 },
+    { "id": "no", "label": "Not yet", "style": 2 },
+    { "id": "later", "label": "Ask me later" }
+  ]
+}
+```
+
+| Field | |
+|---|---|
+| `id` | The bot's own name for the button, handed back when it is pressed. 1 to 64 letters, digits, or any of `_ . : -`. No two on one message the same. |
+| `label` | What the button says, 1 to 40 characters |
+| `style` | 0 plain, 1 in Maplecord's purple, 2 red. Plain if left out. |
+
+**When one is pressed** the bot receives `InteractionCreated`, as for a slash command, with:
+
+- `buttonId`: the `id` of the button;
+- `messageId`: the message it is under;
+- `userId` and `username`: who pressed it;
+- `commandName` empty and `args` empty, which is how to tell a press from a command.
+
+```js
+hub.on('InteractionCreated', async interaction => {
+  if (interaction.buttonId === 'yes')
+    await hub.invoke('RespondToInteraction', interaction.id, interaction.token, { content: `${interaction.username} is ready.`, ephemeral: false })
+})
+```
+
+The bot answers once, within 8 seconds, with `RespondToInteraction` or `POST /api/interactions/{id}/{token}`. Its
+answer is a new message, which can have buttons of its own. An answer with `ephemeral: true` is shown only to
+whoever pressed, is not kept, and cannot have buttons.
+
+Things to know:
+
+- Buttons stay pressable for as long as the message is there. Pressing does not change the message; if a button
+  should stop counting after one use, the bot has to remember that itself.
+- Whoever may write in the channel may press. Only a bot's message can have buttons: not a person's, not a
+  webhook's.
+- A bot that is not connected is sent presses at its web address, like slash commands. With neither, the person is
+  told the bot is offline.
+- Presses count towards the person's 10 actions in 10 seconds, like messages.
+
 ## Webhooks
 
 A webhook is an address that posts a message into one channel when something sends JSON to it. Nothing has to stay
@@ -309,16 +390,57 @@ Limits: 15 webhooks a channel, and 30 posts a minute for each webhook. Past that
 | What | Limit | When you pass it |
 |---|---|---|
 | Requests | 600 a minute for each bot | `429`, with a `Retry-After` header saying how many seconds to wait |
-| Posting, editing, reacting, pinning and voting, together | 10 in any 10 seconds | The call fails with "You are doing that too fast" |
+| Posting, editing, reacting, pinning and voting over the live connection, together | 10 in any 10 seconds | The call fails with "You are doing that too fast" |
+| Posting with one request | 10 in any 10 seconds, counted apart from the above | `429`, with a `Retry-After` header |
 | Other calls on the live connection | 800 in any 10 seconds | The same |
 | Uploads | An hourly allowance for each account, and a largest file size the server sets | `429` or `413` |
 | One message over the live connection | 128 KB | |
 
 Bots have the same limits as people. Build in a pause and try again when you are told to slow down.
 
+## Bots in many servers
+
+A bot in more than 100 servers is no longer sent:
+
+- messages, edits, reactions and typing. It cannot read messages back either: those requests get `403`;
+- member lists, and people joining, leaving or changing. `GET /api/guilds` then lists only the bot itself as a member;
+- who is online, idle or not to be disturbed.
+
+It still gets its slash commands and button presses, can answer them, and can post.
+
+Whoever runs the Maplecord server sets that number, and can lift any of the three for one bot. Ask them if your bot
+needs one.
+
+## Voice
+
+A bot joins voice channels only if its owner allows it: tick **Let it join voice channels** when you make it, or
+**May join voice channels** under **My bots** later. It also needs the **Join voice** permission, like anyone.
+
+- An ordinary bot joins ordinary voice channels, never a P2P one.
+- A P2P bot joins the P2P voice channels it was let into, never an ordinary one.
+- A bot can never share or watch video, and cannot start or join a call.
+- People in the channel are told it is a bot.
+
+The libraries do not do voice yet, and the calls for it are not in the API reference. The server lets such a bot
+into a voice channel and tells people it is one; putting sound through it is not built into anything here.
+
+## What the server's owner can switch off
+
+Whoever runs a Maplecord server can switch off, for every bot: bots as a whole, reading and posting messages, voice,
+P2P bots, and slash commands and buttons. For one bot, they can suspend it, ban it or revoke its token.
+
+- Bots switched off, a P2P bot while P2P bots are off, or a suspended or banned bot: every request gets `401` and
+  its connections are closed. **My bots** says when a bot is suspended or banned.
+- A banned bot is also taken out of every server and cannot be added to one.
+- A revoked token gets `401` until you press **New token**.
+- Messages switched off: reading and posting get `403`. Slash commands and buttons still reach the bot, and it can
+  answer them.
+
 ## What a bot cannot do
 
 - Be in a P2P channel, or read or post anything there.
+- Share or watch video, or start or join a call.
+- Press buttons.
 - Use slash commands itself.
 - Be someone's friend, be called, or be sent a direct message.
 - Join a public server by itself. Someone with **Manage server** adds it.
@@ -336,6 +458,7 @@ A P2P bot is made by ticking **Make it a P2P bot** when you create it. That cann
 - It connects straight to people's apps there. Each person is asked before their app connects to it, because
   whoever runs the bot can then find their IP address. It is never reached through the relay.
 - It has no slash commands and cannot read or post in ordinary channels.
+- If its owner allows it, it can join the P2P voice channels it was let into. See [Voice](#voice).
 
 Writing one from scratch means speaking the same app-to-app protocol the Maplecord app does. The one P2P bot that
 exists today is the archive bot: see [Keeping your own history](Keeping-your-own-history).
