@@ -21,8 +21,12 @@ private channels, invites and server tags.
 5. Press **Create**.
 
 A new server starts with a text channel called **general**, a voice channel called **Party**, and three roles:
-**@everyone**, **Moderator** and **Admin**. The kind you chose only decides whether those first two channels are
-P2P. You can add and change channels afterwards, so a server can mix ordinary and P2P channels.
+**@everyone**, **Moderator** and **Admin**.
+
+- In a **Standard** or **Hybrid** server the kind only decides whether those first two channels are P2P. You can
+  add either kind of channel afterwards, so a server can mix ordinary and P2P channels.
+- A **Full P2P** server stays one. Every channel and group made in it is P2P, it has no forums, a voice channel in
+  it cannot be made a relayed one, and it cannot be made public.
 
 If P2P is new to you, read [P2P](P2P) before choosing Hybrid or Full P2P.
 
@@ -37,6 +41,27 @@ permission in that server to see it. It has five tabs:
 - **Members**
 - **Webhooks**
 - **Bots**
+
+### Which bots a server takes
+
+- A full P2P server takes P2P bots only. Every other server takes ordinary bots only.
+- In a server that has P2P channels, bots are kept out of the voice channels. Making a server's first P2P channel
+  takes any bot out of voice.
+
+### Who can use a bot's commands
+
+Under **Bots**, press **Manage** beside a bot to choose who can use its slash commands in your server, and where.
+
+- **Who**: everyone, or only the roles and people you pick.
+- **Where**: all channels, or only the channels you pick.
+
+What you set under **All of its commands** applies to every command of that bot. Any one command can be given
+**Its own settings** instead. Press **Save** when you are done.
+
+- People are only offered the commands they can use, in the channels they can use them in.
+- Anyone who can manage the server can use every command everywhere.
+- Removing a bot from the server forgets what you set for it.
+- This is for slash commands. A P2P bot has none, so it has no **Manage** button.
 
 ### Welcoming people
 

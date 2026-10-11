@@ -140,7 +140,7 @@ The answer is the message that was posted, with status `201`. The body can hold:
 | `content` | The text, up to 4000 characters |
 | `replyToId` | The ID of a message this one answers |
 | `threadId` | The ID of the message whose thread this goes in |
-| `attachmentIds` | Files uploaded beforehand (see below) |
+| `attachmentIds` | Pictures uploaded beforehand (see below) |
 | `title` | For a post in a forum or a gallery, which needs one |
 | `poll` | `{ "options": ["Yes", "No"], "multi": false, "hours": 24 }`, with `content` as the question |
 | `buttons` | Up to five [buttons](#buttons) under the message |
@@ -178,12 +178,13 @@ Call these on the live connection, for example `hub.invoke('Post', {...})`.
 | `React(messageId, emoji, on)` | Adds or removes a reaction |
 | `Pin(messageId, on)` | Pins or unpins. Needs **Manage messages**. |
 | `SetTyping(channelId)` | Shows the bot as typing |
-| `RespondToInteraction(interactionId, token, { content, embeds, ephemeral, buttons })` | Answers a slash command or a button press |
+| `RespondToInteraction(interactionId, token, { content, embeds, ephemeral, buttons, update })` | Answers a slash command or a button press |
 
 A message can be up to 4000 characters. Posting needs **Send messages** in that channel.
 
-**To post a file**, upload it first with `POST /api/channels/{channelId}/attachments` as `multipart/form-data`. The
-answer has an `id`; pass it in `attachmentIds`. This needs **Attach files**.
+**To post a picture**, upload it first with `POST /api/channels/{channelId}/attachments` as `multipart/form-data`.
+The answer has an `id`; pass it in `attachmentIds`. This needs **Attach files**. A bot can post pictures and no
+other kind of file: anything else is refused with `400`.
 
 ## What arrives
 
@@ -246,6 +247,14 @@ Someone types `/weather city:Paris` in a channel. Values with spaces go in quote
 
 Maplecord's own commands (`/roll`, `/need`, `/dice`, `/flip`, `/rps` and their relatives) come first, so do not give
 a command one of those names. Slash commands work in server channels, not in direct messages or P2P channels.
+
+Whoever manages a server can limit a bot's commands there: to certain roles and people, to certain channels, for
+the bot as a whole or one command at a time (**Server settings**, **Bots**, **Manage**). The bot does nothing for
+this. A use the server does not allow is refused before it reaches the bot, and people are only offered the
+commands they can use. Someone who can manage the server can always use all of them.
+
+A bot can also watch the messages it receives for words of its own, such as `!ping`. That needs nothing
+registered, and the server's limits on slash commands do not apply to it.
 
 ### Answering
 
@@ -329,10 +338,21 @@ The bot answers once, within 8 seconds, with `RespondToInteraction` or `POST /ap
 answer is a new message, which can have buttons of its own. An answer with `ephemeral: true` is shown only to
 whoever pressed, is not kept, and cannot have buttons.
 
+**Changing the message instead.** With `update: true` in the answer, nothing new is posted: the message the button
+is on becomes the answer, with its `content`, `embeds` and `buttons`. Buttons left out are taken off. Everyone
+looking at the channel sees it change.
+
+```js
+await hub.invoke('RespondToInteraction', interaction.id, interaction.token, { content: 'Added song 3.', buttons: [{ id: 'undo', label: 'Undo' }], update: true })
+```
+
+If the message has been deleted in the meantime, the answer is posted as a new message.
+
 Things to know:
 
-- Buttons stay pressable for as long as the message is there. Pressing does not change the message; if a button
-  should stop counting after one use, the bot has to remember that itself.
+- Buttons stay pressable for as long as the message is there. Pressing does not change the message unless the bot
+  answers with `update: true`; if a button should stop counting after one use, the bot has to take it off that way
+  or remember it itself.
 - Whoever may write in the channel may press. Only a bot's message can have buttons: not a person's, not a
   webhook's.
 - A bot that is not connected is sent presses at its web address, like slash commands. With neither, the person is
@@ -416,13 +436,36 @@ needs one.
 A bot joins voice channels only if its owner allows it: tick **Let it join voice channels** when you make it, or
 **May join voice channels** under **My bots** later. It also needs the **Join voice** permission, like anyone.
 
-- An ordinary bot joins ordinary voice channels, never a P2P one.
+- An ordinary bot joins ordinary voice channels, never a P2P one. In a server that has P2P channels it joins no
+  voice channel at all.
 - A P2P bot joins the P2P voice channels it was let into, never an ordinary one.
 - A bot can never share or watch video, and cannot start or join a call.
 - People in the channel are told it is a bot.
 
+### Being heard
+
+An ordinary bot comes into a voice channel **listening**. It hears the channel and is not heard, and people see it
+marked that way. To be heard it asks, on the voice connection:
+
+- `Speak()` answers `{ seconds, kbps, until, restSeconds }`: how long the bot is heard for, the most kilobits a
+  second it may send, when it will be made quiet again, and how long it then has to stay quiet. The server makes
+  it quiet by itself when the time is up.
+- `StopSpeaking()` ends the turn early.
+
+After a turn the bot has to stay quiet for `restSeconds` before it can ask again; asking sooner is refused and
+says how many seconds are left. A turn ended early costs the same share of the quiet as was used of the turn: with
+60 seconds of each, a turn ended after 5 seconds is followed by 5 seconds of quiet.
+
+Whoever runs the Maplecord server decides whether bots can be heard at all, and sets the three numbers. It is off
+unless they turn it on, and `Speak()` is then refused. They can also lift the limits for one bot: that bot is
+heard from the moment it joins, `Speak()` answers `{ seconds: 0, kbps: 0, until: null }`, and there is no turn to
+keep to. The bot also needs the **Speak** permission in the channel.
+
+A P2P bot in a P2P voice channel is heard without asking. Nothing it sends there goes through the server.
+
 The libraries do not do voice yet, and the calls for it are not in the API reference. The server lets such a bot
-into a voice channel and tells people it is one; putting sound through it is not built into anything here.
+into a voice channel, tells people it is one and decides when it is heard; putting sound through it is not built
+into anything here.
 
 ## What the server's owner can switch off
 
@@ -453,8 +496,9 @@ it.
 
 A P2P bot is made by ticking **Make it a P2P bot** when you create it. That cannot be changed afterwards.
 
-- It can only be added to private servers, and is then let into P2P channels one at a time: right-click a P2P
-  channel, open **P2P bots** and tick it.
+- It can only be added to a full P2P server, and to one server only. For another server, make another bot.
+  (An ordinary bot, the other way round, cannot be added to a full P2P server.)
+- It is then let into P2P channels one at a time: right-click a P2P channel, open **P2P bots** and tick it.
 - It connects straight to people's apps there. Each person is asked before their app connects to it, because
   whoever runs the bot can then find their IP address. It is never reached through the relay.
 - It has no slash commands and cannot read or post in ordinary channels.

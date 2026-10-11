@@ -63,7 +63,7 @@ Editing, deleting, reacting and pinning are done over the live connection, furth
 | Request | What it does | Needs | Body | Answer |
 |---|---|---|---|---|
 | `POST /api/channels/{channelId}/messages` | Posts a message: plain, an answer, in a thread, a post in a forum or gallery, or a poll. Answers `201` with the message. At most 10 in any 10 seconds. | **Send messages** | [SendMessageRequest](#sendmessagerequest) | [MessageDto](#messagedto) |
-| `POST /api/channels/{channelId}/attachments` | Uploads one file, to be put on a message by passing its `id` in `attachmentIds`. Answers `201`. | **Attach files** | a file, as `multipart/form-data` | [AttachmentDto](#attachmentdto) |
+| `POST /api/channels/{channelId}/attachments` | Uploads one picture, to be put on a message by passing its `id` in `attachmentIds`. A bot can post pictures and no other kind of file. Answers `201`. | **Attach files** | a file, as `multipart/form-data` | [AttachmentDto](#attachmentdto) |
 | `GET /api/uploads/settings` | The largest file the server takes, how many days it keeps files, and whether uploads are on. |  |  | `{ maxBytes, keepDays, enabled }` |
 
 ### Slash commands
@@ -75,8 +75,8 @@ The bot uses its own token for these; `{appId}` is its Bot ID.
 | `PUT /api/applications/{appId}/commands` | Sets the bot's commands for every server it is in. The list replaces what was there. The body is a list of [CommandDefinition](#commanddefinition). |  |  | list of [CommandDto](#commanddto) |
 | `PUT /api/applications/{appId}/guilds/{guildId}/commands` | The same, for one server. |  |  | list of [CommandDto](#commanddto) |
 | `GET /api/applications/{appId}/commands` | The commands the bot has registered. |  |  | list of [CommandDto](#commanddto) |
-| `GET /api/guilds/{guildId}/commands` | Every command available in a server, from every bot in it. |  |  | list of [CommandDto](#commanddto) |
-| `POST /api/interactions/{interactionId}/{token}` | Answers a use of a command. Needs no `Authorization` header: the token in the address allows it, once. Answers `204`. |  | [InteractionResponse](#interactionresponse) |  |
+| `GET /api/guilds/{guildId}/commands` | The commands of every bot in a server that whoever asks may use there. Whoever manages a server can limit a bot's commands to certain roles, people and channels; `channelIds`, when it is there, is the only channels a command can be used in. |  |  | list of [CommandDto](#commanddto) |
+| `POST /api/interactions/{interactionId}/{token}` | Answers a use of a command or a press of a button. Needs no `Authorization` header: the token in the address allows it, once. With `update` true in answer to a button, the message the button is on is changed to this and nothing new is posted. Answers `204`. |  | [InteractionResponse](#interactionresponse) |  |
 
 ### Webhooks
 
@@ -159,7 +159,7 @@ What a bot can call. A call that is refused fails with the reason as its message
 | `Vote(messageId, options)` | Votes in a poll: the numbers of the choices picked, counting from 0. An empty list takes the vote back. `messageId`: ID; `options`: list of number. |  |
 | `ClosePoll(messageId)` | Closes a poll: one the bot started, or anyone's with **Manage messages**. `messageId`: ID. |  |
 | `SetTyping(channelId)` | Shows the bot as typing in a channel for a few seconds. `channelId`: ID. |  |
-| `RespondToInteraction(interactionId, token, response)` | Answers a use of one of the bot's slash commands. Once. `interactionId`: ID; `token`: text; `response`: [InteractionResponse](#interactionresponse). |  |
+| `RespondToInteraction(interactionId, token, response)` | Answers a use of one of the bot's slash commands, or a press of one of its buttons. Once. With `update` true in answer to a button, the message the button is on is changed to this (text, embeds, buttons) and nothing new is posted. `interactionId`: ID; `token`: text; `response`: [InteractionResponse](#interactionresponse). |  |
 
 `Connection()` answers this connection's own ID as text. It is only needed when `webSocketsOnly` is true.
 
@@ -175,6 +175,7 @@ What the server sends. Register a handler by name. A bot is only sent events for
 | `ThreadMessage` | A message was posted in a thread. These do not arrive as `MessageReceived`. | `message`: [MessageDto](#messagedto) |
 | `ThreadChanged` | How many messages a thread holds now, and when the last was written. | `channelId`: ID; `rootId`: ID; `count`: number; `lastAt`: time, or null |
 | `MessageEdited` | A message was edited. | `channelId`: ID; `messageId`: ID; `content`: text; `title`: text, or null; `editedAt`: time |
+| `MessageChanged` | A bot changed one of its own messages in answer to a button on it: its text, embeds and buttons now. | `channelId`: ID; `messageId`: ID; `content`: text; `embeds`: list of [EmbedDto](#embeddto), or null; `buttons`: list of [ButtonDto](#buttondto), or null |
 | `MessageDeleted` | A message was deleted. | `channelId`: ID; `messageId`: ID |
 | `MessagesRemoved` | Everything one person wrote in a channel was deleted, or everything since a moment. This happens when someone is banned. | `channelId`: ID; `authorId`: ID; `since`: time, or null |
 | `MessagePinned` | A message was pinned at a moment, or (null) is no longer pinned. | `channelId`: ID; `messageId`: ID; `pinnedAt`: time, or null |
@@ -186,7 +187,7 @@ What the server sends. Register a handler by name. A bot is only sent events for
 
 | Event | When | It carries |
 |---|---|---|
-| `InteractionCreated` | Someone used one of the bot's commands. Answer within 8 seconds. | `interaction`: [InteractionDto](#interactiondto) |
+| `InteractionCreated` | Someone used one of the bot's commands, or pressed one of its buttons. Answer within 8 seconds. A command the server does not let someone use never arrives. | `interaction`: [InteractionDto](#interactiondto) |
 | `CommandsChanged` | The commands available in a server changed. | `guildId`: ID |
 
 **Servers, channels and members**
@@ -243,6 +244,16 @@ DeleteDays: also delete what they wrote in this server in the last 1, 3 or 7 day
 | `reason` | text, or null |  |
 | `deleteDays` | number, or null |  |
 
+### ButtonDto
+
+A button under a bot's message. `id` is the bot's own name for it, handed back when it is pressed; `label` is what it says; `style` is 0 plain, 1 in the accent colour, 2 red.
+
+| Field | Type | |
+|---|---|---|
+| `id` | text |  |
+| `label` | text |  |
+| `style` | number |  |
+
 ### ChannelDto
 
 `directSince` is set on a P2P voice channel: people in it connect straight to each other and can see each other's IP addresses. It is the moment the channel became one, so an app can tell a channel it has already warned its user about from one that has since been switched. Null for every ordinary (relayed) channel.
@@ -280,6 +291,7 @@ What an application registers (bulk overwrite per scope).
 | `name` | text |  |
 | `description` | text |  |
 | `options` | list of [CommandOptionDto](#commandoptiondto) |  |
+| `channelIds` | list of ID, or null | The channels the person asking may use it in, where the server has limited that. Null for all of them. |
 
 ### CreateChannelRequest
 
@@ -312,6 +324,20 @@ What an application registers (bulk overwrite per scope).
 | `name` | text |  |
 | `avatarUrl` | text, or null |  |
 
+### EmbedDto
+
+A rich card attached to a message (webhooks and, later, bots). Color is 0xRRGGBB.
+
+| Field | Type | |
+|---|---|---|
+| `title` | text, or null |  |
+| `description` | text, or null |  |
+| `url` | text, or null |  |
+| `color` | number, or null |  |
+| `fields` | list of [EmbedFieldDto](#embedfielddto), or null |  |
+| `imageUrl` | text, or null |  |
+| `footer` | text, or null |  |
+
 ### GuildDto
 
 | Field | Type | |
@@ -330,6 +356,7 @@ What an application registers (bulk overwrite per scope).
 | `noRollStats` | true or false | Rolls in this server's P2P channels are not added to people's roll totals. |
 | `welcomeChannelId` | ID, or null | The text channel a line is posted in when someone joins, and whether one is posted. |
 | `welcomeMessages` | true or false |  |
+| `fullP2P` | true or false | A full P2P server: every channel in it is a P2P channel, and stays one. Fixed when the server is made. |
 
 ### GuildSummaryDto
 
@@ -372,6 +399,7 @@ Delivered to the bot when a user invokes one of its commands. Token authorizes e
 | `embeds` | list of [EmbedDto](#embeddto), or null |  |
 | `ephemeral` | true or false |  |
 | `buttons` | list of [ButtonDto](#buttondto), or null | Up to five buttons under the answer. Left off an answer only its asker sees, which is not kept. |
+| `update` | true or false | In answer to a button press: change the message the button is on to this (its text, embeds and buttons) and post nothing new. Ignored in answer to a slash command, which has no message to change. |
 
 ### InviteDto
 
@@ -622,16 +650,6 @@ A server's welcome channel (null for none), and whether a line is posted there w
 | `channelId` | ID, or null |  |
 | `messages` | true or false |  |
 
-### ButtonDto
-
-A button under a bot's message. `id` is the bot's own name for it, handed back when it is pressed; `label` is what it says; `style` is 0 plain, 1 in the accent colour, 2 red.
-
-| Field | Type | |
-|---|---|---|
-| `id` | text |  |
-| `label` | text |  |
-| `style` | number |  |
-
 ### CallLogDto
 
 How a call went: "ended" (they spoke for `seconds`), "missed" or "declined". The message's author is who called.
@@ -673,19 +691,13 @@ A per-channel allow/deny for one role or one user. Exactly one of RoleId/UserId 
 | `min` | number |  |
 | `max` | number |  |
 
-### EmbedDto
-
-A rich card attached to a message (webhooks and, later, bots). Color is 0xRRGGBB.
+### EmbedFieldDto
 
 | Field | Type | |
 |---|---|---|
-| `title` | text, or null |  |
-| `description` | text, or null |  |
-| `url` | text, or null |  |
-| `color` | number, or null |  |
-| `fields` | list of [EmbedFieldDto](#embedfielddto), or null |  |
-| `imageUrl` | text, or null |  |
-| `footer` | text, or null |  |
+| `name` | text |  |
+| `value` | text |  |
+| `inline` | true or false |  |
 
 ### FileOfferDto
 
@@ -786,14 +798,6 @@ A server's tag as someone wears it: which server it is from, up to five letters 
 |---|---|---|
 | `name` | text |  |
 | `value` | text |  |
-
-### EmbedFieldDto
-
-| Field | Type | |
-|---|---|---|
-| `name` | text |  |
-| `value` | text |  |
-| `inline` | true or false |  |
 
 ### PollOptionDto
 
