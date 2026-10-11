@@ -98,6 +98,7 @@ A bot can do these if its roles give it the permission, as a person could.
 
 | Request | What it does | Needs | Body | Answer |
 |---|---|---|---|---|
+| `PUT /api/guilds/{guildId}/welcome` | Sets the welcome channel (null for none), and whether a line is posted there when someone joins. | **Manage server** | [WelcomeRequest](#welcomerequest) | [GuildDto](#guilddto) |
 | `POST /api/guilds/{guildId}/channels` | Makes a channel or a category. | **Manage channels** | [CreateChannelRequest](#createchannelrequest) | [ChannelDto](#channeldto) |
 | `PATCH /api/channels/{channelId}` | Renames a channel or moves it. Only what is given changes. | **Manage channels** | [UpdateChannelRequest](#updatechannelrequest) | [ChannelDto](#channeldto) |
 | `DELETE /api/channels/{channelId}` | Deletes a channel. | **Manage channels** |  |  |
@@ -327,6 +328,8 @@ What an application registers (bulk overwrite per scope).
 | `tagSymbol` | text, or null |  |
 | `noTag` | true or false |  |
 | `noRollStats` | true or false | Rolls in this server's P2P channels are not added to people's roll totals. |
+| `welcomeChannelId` | ID, or null | The text channel a line is posted in when someone joins, and whether one is posted. |
+| `welcomeMessages` | true or false |  |
 
 ### GuildSummaryDto
 
@@ -592,6 +595,7 @@ A user as they appear wherever they are shown. `username` is the name they regis
 | `seal` | text, or null |  |
 | `silenced` | true or false |  |
 | `bot` | true or false | A bot. In a P2P channel an app connects to one only if its user has agreed to that bot. |
+| `deafened` | true or false | They have switched off hearing everyone. Their app says so; nothing here depends on it. |
 
 ### WebhookDto
 
@@ -608,6 +612,15 @@ Token is only present in the response to create/regenerate; it is stored hashed.
 | `createdAt` | time |  |
 | `token` | text, or null |  |
 | `url` | text, or null |  |
+
+### WelcomeRequest
+
+A server's welcome channel (null for none), and whether a line is posted there when someone joins.
+
+| Field | Type | |
+|---|---|---|
+| `channelId` | ID, or null |  |
+| `messages` | true or false |  |
 
 ### ButtonDto
 

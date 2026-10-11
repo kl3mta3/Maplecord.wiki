@@ -32,11 +32,23 @@ Click the server's name at the top of the channel list and choose **Server setti
 permission in that server to see it. It has five tabs:
 
 - **Overview**: the icon (PNG, JPEG, GIF or WebP, up to 2 MB), the name, who can join, a description and up to five
-  topics for the list of public servers, and the server tag.
+  topics for the list of public servers, the server tag, and the welcome channel.
 - **Roles**
 - **Members**
 - **Webhooks**
 - **Bots**
+
+### Welcoming people
+
+Under **Overview**, **Welcome**, pick a **Welcome channel** and tick **Post a welcome message there when someone
+joins**. Each newcomer then gets one line there, such as "@Name has joined the server.", picked at random from a
+few. It is posted under their own name, and they or anyone who manages messages can delete it.
+
+Someone who has just joined is also taken to the welcome channel first, whether or not the message is switched on.
+
+- Only an ordinary text channel can be the welcome channel, not a P2P one.
+- Bots are not welcomed.
+- If the welcome channel is deleted, the server has none until you pick another.
 
 ## Making channels
 
@@ -57,6 +69,20 @@ Then give it a name and, if you like, pick the **Category** it goes in.
 
 Afterwards, drag channels and groups to reorder them, or drop a channel on a group to move it there. Right-click a
 channel for **Rename channel**, **Delete channel**, **Mute channel** and **Who can see it**.
+
+A new message from someone else plays a sound, unless the channel or the server is muted, you are on **Do not
+disturb**, or you are reading that channel with the app in front. Direct messages do the same. A busy channel plays
+it at most once every second and a half.
+
+A web address in a message can be pressed and opens in your browser. Nothing is loaded from it until you press it:
+there are no previews.
+
+In a voice channel, a crossed-out microphone beside someone's name means their microphone is off, and crossed-out
+headphones mean they have switched off hearing everyone.
+
+You hear a knock when you or anyone else joins the voice channel you are in, and a door when you or they leave. A
+different, lower sound means you were taken out of it without choosing to: the connection dropped, you joined from
+another device, a moderator disconnected you, or the channel changed kind.
 
 ### P2P channels
 
