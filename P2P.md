@@ -105,7 +105,8 @@ Your app asks before it connects to a bot. Connecting lets whoever runs the bot 
 reached through the relay. If you say no, your address is kept from it, but what you write can still reach it
 through the people who are connected to it. How long a bot keeps things is up to whoever runs it.
 
-A P2P bot can also be in a P2P voice channel it was let into, if its owner allows that. Your app does not connect to
+A P2P bot can also be in a P2P voice channel it was let into, if its owner allows that. (How that differs from a
+bot in an ordinary voice channel is set out under Voice in [Building a bot](Building-a-bot#voice).) Your app does not connect to
 it until you press **Connect to it**: until then you do not hear it and it does not hear you. If you join P2P
 channels through the relay, your app never connects to a bot. A Maplecord older than 0.3.15 cannot ask first, so it
 and a bot are never let into the same P2P voice channel.

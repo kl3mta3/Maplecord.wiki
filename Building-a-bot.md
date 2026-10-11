@@ -436,11 +436,30 @@ needs one.
 A bot joins voice channels only if its owner allows it: tick **Let it join voice channels** when you make it, or
 **May join voice channels** under **My bots** later. It also needs the **Join voice** permission, like anyone.
 
-- An ordinary bot joins ordinary voice channels, never a P2P one. In a server that has P2P channels it joins no
-  voice channel at all.
-- A P2P bot joins the P2P voice channels it was let into, never an ordinary one.
+The two kinds of bot are in voice in different places, and very differently. Which kind you make decides all of
+this, and it cannot be changed afterwards.
+
+| | Ordinary bot | P2P bot |
+|---|---|---|
+| **Servers it can be in** | Standard and hybrid servers | Full P2P servers only, and one server only |
+| **Voice channels it can join** | Ordinary voice channels, in a server that has no P2P channel. In a hybrid server, none. | The P2P voice channels it was let into, one at a time |
+| **Being heard** | It listens. It is heard only in turns it asks for, and only where whoever runs the Maplecord server has switched that on. | It is heard without asking |
+| **Limits on what it sends** | Seconds at a time, seconds of quiet after, and kilobits a second, all set by whoever runs the server. They can lift them for one bot. | None from the server |
+| **Where its sound travels** | Through the Maplecord server's relay or stream server, as a person's voice does there | Straight between the bot and each person's app. Never through the server or a relay. |
+| **What people are asked** | Nothing. They see that it is a bot, and whether it is being heard. | Each person's app asks before it connects. Until they agree they do not hear it and it does not hear them. |
+| **IP addresses** | It never learns anyone's | Whoever runs it can find the address of everyone who connects to it |
+| **Someone on the relay** | Hears it like anyone else | Never connects to it, so does not hear it |
+| **Hearing people** | It hears the channel | It hears whoever has connected to it |
+
+The same for both:
+
 - A bot can never share or watch video, and cannot start or join a call.
 - People in the channel are told it is a bot.
+- Whoever runs the Maplecord server can switch bots in voice off altogether.
+
+A bot for music or anything else that plays for a long time is a P2P bot: nothing limits what it sends, because
+none of it crosses the server. A bot that speaks now and then in ordinary channels (a translator, a voice
+assistant) is an ordinary bot, within the limits the server sets.
 
 ### Being heard
 
@@ -502,7 +521,8 @@ A P2P bot is made by ticking **Make it a P2P bot** when you create it. That cann
 - It connects straight to people's apps there. Each person is asked before their app connects to it, because
   whoever runs the bot can then find their IP address. It is never reached through the relay.
 - It has no slash commands and cannot read or post in ordinary channels.
-- If its owner allows it, it can join the P2P voice channels it was let into. See [Voice](#voice).
+- If its owner allows it, it can join the P2P voice channels it was let into. See [Voice](#voice), which sets it
+  beside an ordinary bot in an ordinary voice channel.
 
 Writing one from scratch means speaking the same app-to-app protocol the Maplecord app does. The one P2P bot that
 exists today is the archive bot: see [Keeping your own history](Keeping-your-own-history).
