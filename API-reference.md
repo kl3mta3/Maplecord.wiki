@@ -56,6 +56,17 @@ All of these need **View channels** in that channel.
 | `GET /api/channels/{channelId}/search` | Messages containing the words in `q`, up to 25. Pass the `before` it gives back to go on from there. One search at a time for each account. Query: `q`, `before`. | **View channels** |  | [SearchResultDto](#searchresultdto) |
 | `GET /api/reactions` | The emoji that can be used as reactions. |  |  | list of text |
 
+### Calendars
+
+A calendar is a kind of channel with events on its days. A day is written year-month-day (`2026-10-31`).
+
+| Request | What it does | Needs | Body | Answer |
+|---|---|---|---|---|
+| `GET /api/channels/{channelId}/events` | The events from the day `from` to the day `to`, 100 days at most. | **View channels** |  | list of [CalendarEventDto](#calendareventdto) |
+| `POST /api/channels/{channelId}/events` | Puts an event on a day. `at` is the moment it starts, or null for one with no time. A day holds at most 25. | **Post events** | [CalendarEventRequest](#calendareventrequest) | [CalendarEventDto](#calendareventdto) |
+| `PATCH /api/events/{eventId}` | Changes an event: the bot's own while it may still post events there, or anyone's with **Manage messages**. |  | [CalendarEventRequest](#calendareventrequest) | [CalendarEventDto](#calendareventdto) |
+| `DELETE /api/events/{eventId}` | Takes an event off: the bot's own, or anyone's with **Manage messages**. Answers `204`. |  |  |  |
+
 ### Posting
 
 Editing, deleting, reacting and pinning are done over the live connection, further down.
@@ -157,6 +168,7 @@ What a bot can call. A call that is refused fails with the reason as its message
 | `EditMessage(messageId, content, title)` | Edits one of the bot's own messages. `title` only matters for a post in a forum or gallery; pass null otherwise. `messageId`: ID; `content`: text; `title`: text, or null. |  |
 | `DeleteMessage(messageId)` | Deletes one of its own, or someone else's with **Manage messages**. `messageId`: ID. |  |
 | `React(messageId, emoji, on)` | Adds (`on` true) or removes a reaction. The emoji has to be one of `GET /api/reactions`. A message holds at most 20 different ones. `messageId`: ID; `emoji`: text; `on`: true or false. |  |
+| `ReactToPicture(attachmentId, emoji, on)` | The same for one picture of a gallery post, apart from the post as a whole. Not in a P2P gallery. `attachmentId`: ID; `emoji`: text; `on`: true or false. |  |
 | `Pin(messageId, on)` | Pins or unpins. Needs **Manage messages**. A channel holds at most 50 pins. `messageId`: ID; `on`: true or false. |  |
 | `Vote(messageId, options)` | Votes in a poll: the numbers of the choices picked, counting from 0. An empty list takes the vote back. `messageId`: ID; `options`: list of number. |  |
 | `ClosePoll(messageId)` | Closes a poll: one the bot started, or anyone's with **Manage messages**. `messageId`: ID. |  |
@@ -182,6 +194,9 @@ What the server sends. Register a handler by name. A bot is only sent events for
 | `MessagesRemoved` | Everything one person wrote in a channel was deleted, or everything since a moment. This happens when someone is banned. | `channelId`: ID; `authorId`: ID; `since`: time, or null |
 | `MessagePinned` | A message was pinned at a moment, or (null) is no longer pinned. | `channelId`: ID; `messageId`: ID; `pinnedAt`: time, or null |
 | `ReactionChanged` | Someone added or took away a reaction. `count` is how many that emoji has on the message now. | `channelId`: ID; `messageId`: ID; `emoji`: text; `userId`: ID; `on`: true or false; `count`: number |
+| `PictureReactionChanged` | The same for one picture of a gallery post. | `channelId`: ID; `messageId`: ID; `attachmentId`: ID; `emoji`: text; `userId`: ID; `on`: true or false; `count`: number |
+| `CalendarEventChanged` | An event was put on a calendar, or one was changed. | `calendarEvent`: [CalendarEventDto](#calendareventdto) |
+| `CalendarEventDeleted` | An event was taken off a calendar. | `channelId`: ID; `eventId`: ID |
 | `PollChanged` | Someone voted, or the poll was closed: what they picked, the votes each choice has, and how many people voted. | `channelId`: ID; `messageId`: ID; `userId`: ID; `theirs`: list of number; `counts`: list of number; `voters`: number; `closed`: true or false |
 | `Typing` | Someone is typing. | `channelId`: ID; `userId`: ID; `username`: text |
 
@@ -257,6 +272,7 @@ A file on a message. `contentType` is what the server found the file to be: an i
 | `size` | number |  |
 | `url` | text |  |
 | `expired` | true or false |  |
+| `reactions` | list of [ReactionDto](#reactiondto), or null | On a picture of a gallery post: the reactions to that picture itself, apart from those to the post. |
 
 ### BanRequest
 
@@ -286,6 +302,34 @@ A button under a bot's message. `id` is the bot's own name for it, handed back w
 | `id` | text |  |
 | `label` | text |  |
 | `style` | number |  |
+
+### CalendarEventDto
+
+Something on a calendar channel. `day` is the day it is on, as year-month-day. `at`, when the event has a time, is the moment it starts: apps show it in each person's own time zone, where it can fall on the day before or after `day`.
+
+| Field | Type | |
+|---|---|---|
+| `id` | ID |  |
+| `channelId` | ID |  |
+| `authorId` | ID |  |
+| `authorName` | text |  |
+| `title` | text |  |
+| `note` | text, or null |  |
+| `day` | text |  |
+| `at` | time, or null |  |
+| `createdAt` | time |  |
+| `editedAt` | time, or null |  |
+
+### CalendarEventRequest
+
+An event to post, or what one is to become. Title 1 to 100 characters; Day as year-month-day; Note and At if it has them.
+
+| Field | Type | |
+|---|---|---|
+| `title` | text |  |
+| `note` | text, or null |  |
+| `day` | text |  |
+| `at` | time, or null |  |
 
 ### ChannelDto
 
@@ -905,6 +949,7 @@ The numbers that stand for each kind.
 | 2 | Voice | Voice channels also carry their own text chat. |
 | 3 | DirectMessage | A private conversation between two users; no guild. |
 | 4 | Forum | A list of posts, each with a title, newest activity first. What is said about a post is in its thread, not in the channel itself. |
+| 6 | Calendar | A calendar: a month of days with events on them. It carries no messages. Its events are kept by the server, so it is never a P2P channel and a full P2P server has none. |
 | 5 | Gallery | The same, where every post is one or more pictures: the channel shows the pictures, a post's thread what is said about it. |
 
 ### CommandOptionType
@@ -994,4 +1039,6 @@ A set of permissions is one number: the sum of the numbers below for each permis
 | 1048576 | Use the relay in P2P channels | UseRelayInDirect |
 | 524288 | Disconnect members | DisconnectMembers |
 | 2097152 | Wear the server tag | WearTag |
+| 4194304 | Move members | MoveMembers |
+| 8388608 | Post events | PostEvents |
 | 1073741824 | Administrator | Administrator |

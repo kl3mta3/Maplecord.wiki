@@ -90,6 +90,7 @@ Choose the kind:
 | **☰ Forum** | A list of posts with titles; each has its own thread. |
 | **🖼 Gallery** | Posts are pictures with a title; what is said about one is in its thread. |
 | **🔊 Voice** | Voice, with screen and camera sharing, and a chat beside it. |
+| **📅 Calendar** | A month of days with events on them. See [Calendars](#calendars). |
 | **Category** | A group that holds channels. |
 
 Then give it a name and, if you like, pick the **Category** it goes in.
@@ -104,12 +105,40 @@ it at most once every second and a half.
 A web address in a message can be pressed and opens in your browser. Nothing is loaded from it until you press it:
 there are no previews.
 
+In a gallery, a post can be reacted to as a whole. Open it, and each of its pictures can be reacted to by itself as
+well. (In a P2P gallery, only the post as a whole.)
+
 In a voice channel, a crossed-out microphone beside someone's name means their microphone is off, and crossed-out
 headphones mean they have switched off hearing everyone.
 
 You hear a knock when you or anyone else joins the voice channel you are in, and a door when you or they leave. A
 different, lower sound means you were taken out of it without choosing to: the connection dropped, you joined from
 another device, a moderator disconnected you, or the channel changed kind.
+
+While you are sharing a screen or camera, a soft rising note means someone started watching it, and a falling one
+means someone stopped.
+
+### Moving someone to another voice channel
+
+With the **Move members** permission, drag a person from the voice channel they are in onto another voice channel
+of the same server. They are told they were moved. It works for someone ranked below you, into a channel they are
+allowed to join and that is not full. A bot is not moved.
+
+Nobody is moved into or out of a P2P voice channel: joining one is each person's own choice.
+
+### Calendars
+
+A calendar channel shows a month as squares, one for each day. A new server starts with one called **Calendar** at
+the top. Delete it if you do not want one; make more the same way as any channel. A full P2P server has none, and
+a calendar is never a P2P channel.
+
+Click a day to see what is on it. Everyone who can see the channel can read it. With the **Post events**
+permission, **Add an event** puts one on that day: a title, and a time and a note if it has them. A time is shown
+to each person in their own time zone. A day holds at most 25 events.
+
+To begin with only the owner and the Admin role can post events; give **Post events** to a role to let others.
+Whoever posted an event can remove it, and change it while they may still post events. So can anyone with
+**Manage messages** in that channel.
 
 ### P2P channels
 
@@ -156,6 +185,7 @@ out roles below your own highest one.
 | Attach files | Images and uploads |
 | Manage messages | Delete other people's messages, and the results of rolls, flips and rock paper scissors |
 | Start rolls | Rolls, need/greed, flips, rock paper scissors, dice |
+| Post events | Put events on a calendar channel |
 | Join voice | |
 | Speak | |
 | Stream | Share a screen or camera |
@@ -168,6 +198,7 @@ out roles below your own highest one.
 | Ban members | |
 | Mute members | |
 | Disconnect members | Take someone out of a voice channel. They can join again |
+| Move members | Drag someone from one voice channel to another. Never into or out of a P2P channel |
 | Create P2P channels | Make P2P channels, and switch a voice channel between P2P and relayed (also needs Manage channels) |
 | Join P2P channels | Join a P2P voice channel (also needs Join voice, and P2P allowed on their own account) |
 | Use the relay in P2P channels | Connect through the relay there when a direct connection cannot be made, or to keep their address from the others. Without it, P2P channels are direct only |

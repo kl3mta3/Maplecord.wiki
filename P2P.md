@@ -12,6 +12,9 @@ To connect straight to someone, each side has to be told the other's IP address.
 **anyone you connect to that way can find it with ordinary tools**. An IP address shows roughly where you are and
 can be used to knock your connection offline.
 
+To learn its own address in the first place, your app asks the relay of the Maplecord server you are on. No
+outside service is asked.
+
 So P2P is for people you trust. That is why it has to be chosen three times over:
 
 1. Someone makes a channel a P2P channel on purpose, which takes its own permission.
