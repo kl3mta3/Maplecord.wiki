@@ -72,9 +72,11 @@ The bot uses its own token for these; `{appId}` is its Bot ID.
 
 | Request | What it does | Needs | Body | Answer |
 |---|---|---|---|---|
-| `PUT /api/applications/{appId}/commands` | Sets the bot's commands for every server it is in. The list replaces what was there. The body is a list of [CommandDefinition](#commanddefinition). |  |  | list of [CommandDto](#commanddto) |
+| `PUT /api/applications/{appId}/commands` | Sets the bot's commands for every server it is in. The list replaces what was there. The body is a list of [CommandDefinition](#commanddefinition). A P2P bot lists the commands people type to it this way, by name and description alone; they are not slash commands. |  |  | list of [CommandDto](#commanddto) |
 | `PUT /api/applications/{appId}/guilds/{guildId}/commands` | The same, for one server. |  |  | list of [CommandDto](#commanddto) |
 | `GET /api/applications/{appId}/commands` | The commands the bot has registered. |  |  | list of [CommandDto](#commanddto) |
+| `GET /api/applications/me` | Which bot is asking: its Bot ID, name and kind. |  |  | [ApplicationDto](#applicationdto) |
+| `GET /api/applications/{appId}/guilds/{guildId}/command-rules` | Who a server lets use the bot's commands, and where, with the people who manage the server. For a P2P bot, whose commands are typed to it and never pass through the server: it applies this itself. (An ordinary bot has no need to ask: the server holds people to it.) |  |  | [BotCommandRulesDto](#botcommandrulesdto) |
 | `GET /api/guilds/{guildId}/commands` | The commands of every bot in a server that whoever asks may use there. Whoever manages a server can limit a bot's commands to certain roles, people and channels; `channelIds`, when it is there, is the only channels a command can be used in. |  |  | list of [CommandDto](#commanddto) |
 | `POST /api/interactions/{interactionId}/{token}` | Answers a use of a command or a press of a button. Needs no `Authorization` header: the token in the address allows it, once. With `update` true in answer to a button, the message the button is on is changed to this and nothing new is posted. Answers `204`. |  | [InteractionResponse](#interactionresponse) |  |
 
@@ -222,6 +224,27 @@ The connection is the same one the app uses, so a bot may also be sent events th
 
 Every record named above, and the ones they hold. A field marked "or null" may be missing.
 
+### ApplicationDto
+
+Token and InteractionsSecret are only present in the response to create/regenerate.
+
+| Field | Type | |
+|---|---|---|
+| `id` | ID |  |
+| `name` | text |  |
+| `description` | text, or null |  |
+| `ownerId` | ID |  |
+| `botUserId` | ID |  |
+| `botUsername` | text |  |
+| `interactionsUrl` | text, or null |  |
+| `createdAt` | time |  |
+| `token` | text, or null |  |
+| `interactionsSecret` | text, or null |  |
+| `direct` | true or false |  |
+| `voice` | true or false | It may join voice channels: ordinary ones for an ordinary bot, P2P ones for a P2P bot. Sound only, never video. |
+| `suspended` | true or false | Whoever runs this Maplecord has stopped it: for now (suspended), or for good and out of every server (banned). |
+| `banned` | true or false |  |
+
 ### AttachmentDto
 
 A file on a message. `contentType` is what the server found the file to be: an image or video type means it can be shown in place, anything else is a download. `expired` means the server no longer holds it; an app that kept its own copy can still show it.
@@ -243,6 +266,16 @@ DeleteDays: also delete what they wrote in this server in the last 1, 3 or 7 day
 |---|---|---|
 | `reason` | text, or null |  |
 | `deleteDays` | number, or null |  |
+
+### BotCommandRulesDto
+
+The same rules, as a bot is told them, with the people who manage the server, whom no rule shuts out. For a P2P bot, whose commands are typed to it and never pass through the server: it applies the rules itself.
+
+| Field | Type | |
+|---|---|---|
+| `bot` | [CommandRuleDto](#commandruledto) |  |
+| `commands` | list of [CommandRuleOfDto](#commandruleofdto) |  |
+| `managers` | list of ID |  |
 
 ### ButtonDto
 
@@ -624,6 +657,7 @@ A user as they appear wherever they are shown. `username` is the name they regis
 | `silenced` | true or false |  |
 | `bot` | true or false | A bot. In a P2P channel an app connects to one only if its user has agreed to that bot. |
 | `deafened` | true or false | They have switched off hearing everyone. Their app says so; nothing here depends on it. |
+| `kbps` | number, or null | For a bot being heard in an ordinary voice channel: the most sound it may send, in kilobits a second. The apps of the people listening hold it to that, because the server cannot measure what it sends. Null: no limit. |
 
 ### WebhookDto
 
@@ -682,6 +716,28 @@ A per-channel allow/deny for one role or one user. Exactly one of RoleId/UserId 
 | `type` | [CommandOptionType](#commandoptiontype) |  |
 | `required` | true or false |  |
 | `choices` | list of [CommandChoiceDto](#commandchoicedto), or null |  |
+
+### CommandRuleDto
+
+Who may use a bot's commands in one server, and where: everyone or only these roles and people; every channel or only these. Whoever manages the server is never shut out by one.
+
+| Field | Type | |
+|---|---|---|
+| `everyone` | true or false |  |
+| `roleIds` | list of ID |  |
+| `userIds` | list of ID |  |
+| `allChannels` | true or false |  |
+| `channelIds` | list of ID |  |
+
+### CommandRuleOfDto
+
+One of a bot's commands, and the rule of its own a server has given it, if any (null: it goes by the bot's).
+
+| Field | Type | |
+|---|---|---|
+| `name` | text |  |
+| `description` | text |  |
+| `rule` | [CommandRuleDto](#commandruledto), or null |  |
 
 ### DiceDto
 

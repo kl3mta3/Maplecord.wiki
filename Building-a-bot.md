@@ -441,25 +441,27 @@ this, and it cannot be changed afterwards.
 
 | | Ordinary bot | P2P bot |
 |---|---|---|
-| **Servers it can be in** | Standard and hybrid servers | Full P2P servers only, and one server only |
-| **Voice channels it can join** | Ordinary voice channels, in a server that has no P2P channel. In a hybrid server, none. | The P2P voice channels it was let into, one at a time |
-| **Being heard** | It listens. It is heard only in turns it asks for, and only where whoever runs the Maplecord server has switched that on. | It is heard without asking |
-| **Limits on what it sends** | Seconds at a time, seconds of quiet after, and kilobits a second, all set by whoever runs the server. They can lift them for one bot. | None from the server |
+| **Servers it can be in** | Standard and hybrid servers | Full P2P and hybrid servers, and one server only |
+| **Voice channels it can join** | Ordinary voice channels, and no P2P one | The P2P voice channels it was let into, one at a time, and no ordinary one |
+| **Being heard** | It listens. It is heard only in turns it asks for, and only where whoever runs the Maplecord server has switched that on. | It is heard without asking, unless whoever runs the Maplecord server has switched P2P bots being heard off. Then it only listens. |
+| **Limits on what it sends** | Seconds at a time, seconds of quiet after, and kilobits a second, all set by whoever runs the server. They can lift them for one bot. | None |
 | **Where its sound travels** | Through the Maplecord server's relay or stream server, as a person's voice does there | Straight between the bot and each person's app. Never through the server or a relay. |
 | **What people are asked** | Nothing. They see that it is a bot, and whether it is being heard. | Each person's app asks before it connects. Until they agree they do not hear it and it does not hear them. |
 | **IP addresses** | It never learns anyone's | Whoever runs it can find the address of everyone who connects to it |
 | **Someone on the relay** | Hears it like anyone else | Never connects to it, so does not hear it |
 | **Hearing people** | It hears the channel | It hears whoever has connected to it |
+| **Sharing video** | Only where whoever runs the server has switched video from bots on. It is off to start. | Only where they have switched video from P2P bots on, which is a separate switch. It is off to start. |
 
 The same for both:
 
-- A bot can never share or watch video, and cannot start or join a call.
+- A bot never watches video, and cannot start or join a call.
 - People in the channel are told it is a bot.
 - Whoever runs the Maplecord server can switch bots in voice off altogether.
 
-A bot for music or anything else that plays for a long time is a P2P bot: nothing limits what it sends, because
-none of it crosses the server. A bot that speaks now and then in ordinary channels (a translator, a voice
-assistant) is an ordinary bot, within the limits the server sets.
+A bot for music or anything else that plays for a long time is a P2P bot, where nothing limits what it sends
+because none of it crosses the server, or an ordinary bot that whoever runs the Maplecord server has lifted the
+limits for. A bot that speaks now and then in ordinary channels (a translator, a voice assistant) is an ordinary
+bot, within the limits the server sets.
 
 ### Being heard
 
@@ -469,6 +471,8 @@ marked that way. To be heard it asks, on the voice connection:
 - `Speak()` answers `{ seconds, kbps, until, restSeconds }`: how long the bot is heard for, the most kilobits a
   second it may send, when it will be made quiet again, and how long it then has to stay quiet. The server makes
   it quiet by itself when the time is up.
+- The apps of the people listening measure what arrives. A bot sending clearly more than `kbps` is no longer
+  played, and its turn ends at once, with the whole quiet to follow.
 - `StopSpeaking()` ends the turn early.
 
 After a turn the bot has to stay quiet for `restSeconds` before it can ask again; asking sooner is refused and
@@ -480,11 +484,24 @@ unless they turn it on, and `Speak()` is then refused. They can also lift the li
 heard from the moment it joins, `Speak()` answers `{ seconds: 0, kbps: 0, until: null }`, and there is no turn to
 keep to. The bot also needs the **Speak** permission in the channel.
 
-A P2P bot in a P2P voice channel is heard without asking. Nothing it sends there goes through the server.
+A P2P bot in a P2P voice channel is heard without asking, and nothing it sends there goes through the server.
+Whoever runs the server can switch that off, for every P2P bot or all but the ones they choose; a P2P bot is then
+shown as listening, and people's apps play nothing from it. It is told in `ParticipantUpdated`, where its own
+`silenced` is true.
 
-The libraries do not do voice yet, and the calls for it are not in the API reference. The server lets such a bot
-into a voice channel, tells people it is one and decides when it is heard; putting sound through it is not built
-into anything here.
+### Sharing video
+
+Bots sharing video is off unless whoever runs the Maplecord server turns it on: one switch for ordinary bots in
+ordinary voice channels, another for P2P bots in P2P voice channels. They can also allow it for one bot. Where it
+is off, starting to share is refused. A bot never watches what others share. Nothing here sends video for a bot
+yet: no library does, and MapleLink sends sound only.
+
+### What sends the sound
+
+A bot is heard through [MapleLink](https://github.com/kl3mta3/Maplecord-MapleLink), which the libraries can drive:
+a P2P bot in a P2P voice channel, and an ordinary bot in an ordinary one. For an ordinary bot MapleLink plays only
+where the limits have been lifted for that bot: it does not take turns. The calls a bot makes itself to join a
+voice channel and ask to be heard are not in the API reference.
 
 ## What the server's owner can switch off
 
@@ -501,7 +518,7 @@ P2P bots, and slash commands and buttons. For one bot, they can suspend it, ban 
 ## What a bot cannot do
 
 - Be in a P2P channel, or read or post anything there.
-- Share or watch video, or start or join a call.
+- Watch video, or start or join a call.
 - Press buttons.
 - Use slash commands itself.
 - Be someone's friend, be called, or be sent a direct message.
@@ -515,14 +532,37 @@ it.
 
 A P2P bot is made by ticking **Make it a P2P bot** when you create it. That cannot be changed afterwards.
 
-- It can only be added to a full P2P server, and to one server only. For another server, make another bot.
-  (An ordinary bot, the other way round, cannot be added to a full P2P server.)
+- It can only be added to a server that has P2P channels (a full P2P server or a hybrid), and to one server only.
+  For another server, make another bot. (An ordinary bot, the other way round, cannot be added to a full P2P
+  server.)
 - It is then let into P2P channels one at a time: right-click a P2P channel, open **P2P bots** and tick it.
 - It connects straight to people's apps there. Each person is asked before their app connects to it, because
   whoever runs the bot can then find their IP address. It is never reached through the relay.
 - It has no slash commands and cannot read or post in ordinary channels.
+- People can type commands to it in the P2P channels it was let into, such as `!play`. Those are ordinary
+  messages that reach it straight from people's apps. See [Typed commands](#typed-commands-for-a-p2p-bot) below.
 - If its owner allows it, it can join the P2P voice channels it was let into. See [Voice](#voice), which sets it
   beside an ordinary bot in an ordinary voice channel.
+
+### Typed commands for a P2P bot
+
+The server never sees what is typed to a P2P bot, so it cannot check who may use which command. Whoever manages a
+server can still set that in the app (**Server settings**, **Bots**, **Manage**), and the bot applies it:
+
+1. The bot asks which bot it is: `GET /api/applications/me`. The answer's `id` is its Bot ID.
+2. It lists its commands by name: `PUT /api/applications/{botId}/commands` with
+   `[{ "name": "play", "description": "…" }, …]`. No options: these are not slash commands, and are never offered
+   after "/".
+3. It reads what the server's managers set: `GET /api/applications/{botId}/guilds/{guildId}/command-rules`. The
+   answer has `bot` (the rule for all of its commands), `commands` (each with a `rule` of its own, or null), and
+   `managers` (the IDs of people who manage the server).
+4. It reads them again when `CommandsChanged` arrives.
+
+A rule is `{ everyone, roleIds, userIds, allChannels, channelIds }`. Someone may use a command when they are in
+`managers`; or when the rule says `everyone`, names them, or names a role they hold (their roles are on the member
+list from `GET /api/guilds`), and the channel is allowed. A command's own rule is used instead of the bot's.
+
+Nothing makes a P2P bot keep to this but the bot. Only add one whose host you trust.
 
 Writing one from scratch means speaking the same app-to-app protocol the Maplecord app does. The one P2P bot that
 exists today is the archive bot: see [Keeping your own history](Keeping-your-own-history).

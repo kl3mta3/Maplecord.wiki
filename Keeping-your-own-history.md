@@ -61,7 +61,7 @@ You need a computer that stays on, with Docker, or with Node 24.
 1. **Make the bot's account.** In the app: **Settings**, **My bots**, tick **Make it a P2P bot**, give it a name
    and press **Create bot**. Copy the token and the Bot ID.
 2. **Add it to your server.** **Server settings**, **Bots**, paste the Bot ID, **Add bot**. A P2P bot can only be
-   added to a full P2P server, and can be in one server only, so each server that wants an archive makes a bot of its own and runs its own copy. A server can have
+   added to a server that has P2P channels, and can be in one server only, so each server that wants an archive makes a bot of its own and runs its own copy. A server can have
    more than one.
 3. **Get the archive bot** from [github.com/kl3mta3/Maplecord-ArchiveBot](https://github.com/kl3mta3/Maplecord-ArchiveBot).
 4. **Fill in its settings.** Copy `.env.example` to `.env`:

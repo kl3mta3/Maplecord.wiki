@@ -44,13 +44,13 @@ permission in that server to see it. It has five tabs:
 
 ### Which bots a server takes
 
-- A full P2P server takes P2P bots only. Every other server takes ordinary bots only.
-- In a server that has P2P channels, bots are kept out of the voice channels. Making a server's first P2P channel
-  takes any bot out of voice.
+- A bot is only ever in channels of its own kind: an ordinary bot in ordinary channels, a P2P bot in the P2P
+  channels it is let into.
+- So a standard server takes ordinary bots, a full P2P server takes P2P bots, and a hybrid takes both.
 
 ### Who can use a bot's commands
 
-Under **Bots**, press **Manage** beside a bot to choose who can use its slash commands in your server, and where.
+Under **Bots**, press **Manage** beside a bot to choose who can use its commands in your server, and where.
 
 - **Who**: everyone, or only the roles and people you pick.
 - **Where**: all channels, or only the channels you pick.
@@ -61,7 +61,9 @@ What you set under **All of its commands** applies to every command of that bot.
 - People are only offered the commands they can use, in the channels they can use them in.
 - Anyone who can manage the server can use every command everywhere.
 - Removing a bot from the server forgets what you set for it.
-- This is for slash commands. A P2P bot has none, so it has no **Manage** button.
+- For an ordinary bot these are its slash commands, and the server holds people to what you set.
+- For a P2P bot these are the commands people type to it. What is typed to a P2P bot never passes through the
+  server, so the bot is told what you set and applies it itself. It only shows commands the bot has listed.
 
 ### Welcoming people
 

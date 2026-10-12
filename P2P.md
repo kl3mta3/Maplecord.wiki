@@ -98,7 +98,7 @@ While you are in one, the voice box says **P2P · using your IP** or **P2P · th
 ### Bots in P2P channels
 
 An ordinary bot is never in a P2P channel. A **P2P bot** is a separate kind that is let into P2P channels one at a
-time, in full P2P servers only. Each one belongs to a single server: it cannot be added to a second. The usual one is an archive bot, which keeps the channel's messages so people who
+time, in a full P2P server or a hybrid. Each one belongs to a single server: it cannot be added to a second. The usual one is an archive bot, which keeps the channel's messages so people who
 were offline can catch up.
 
 Your app asks before it connects to a bot. Connecting lets whoever runs the bot find your IP address; a bot is never
@@ -128,7 +128,7 @@ are; you can add either kind of channel later. Full P2P is for good: every chann
 | Kind | Text | Voice and video | Bots |
 |---|---|---|---|
 | **Standard** | Kept by the server | Through the relay | Ordinary bots |
-| **Hybrid** | Kept by the server | P2P | Ordinary bots, never in voice |
+| **Hybrid** | Kept by the server | P2P | Both kinds, each in its own kind of channel |
 | **Full P2P** | P2P, kept only on people's devices | P2P | P2P bots |
 
 A standard server that is given a P2P channel is a hybrid from then on, for as long as it has one.
