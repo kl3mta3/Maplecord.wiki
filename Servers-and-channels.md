@@ -96,7 +96,7 @@ Choose the kind:
 Then give it a name and, if you like, pick the **Category** it goes in.
 
 Afterwards, drag channels and groups to reorder them, or drop a channel on a group to move it there. Right-click a
-channel for **Rename channel**, **Delete channel**, **Mute channel** and **Who can see it**.
+channel for **Rename channel**, **Delete channel**, **Mute channel** and **Permissions**.
 
 A new message from someone else plays a sound, unless the channel or the server is muted, you are on **Do not
 disturb**, or you are reading that channel with the app in front. Direct messages do the same. A busy channel plays
@@ -176,6 +176,10 @@ out roles below your own highest one.
 
 **@everyone** is the baseline every member has. The server's owner has every permission and does not use roles.
 
+The member list shows whoever is online under their highest role, highest role first. Someone online with no role
+of their own is under **Online**, bots that are online have a group of their own, and everyone who is offline is in
+one group at the bottom.
+
 ### Permissions
 
 | Permission | What it allows |
@@ -213,17 +217,30 @@ What the three starting roles have:
 - **Moderator**: all of that, plus Manage messages, Kick, Ban, Mute and Disconnect members.
 - **Admin**: Administrator.
 
-## Private channels
+## Private and read-only channels
 
-Right-click a channel or a group and choose **Who can see it**.
+Right-click a channel or a group and choose **Permissions**. It has two parts.
+
+**Who can see it**
 
 - **Everyone in the server**, except anyone you shut out.
 - **Private**: only the roles and people you let in.
 
 Add roles or people with the dropdown, and set each to **Can see it** or **Cannot see it**.
 
-Someone who cannot see a channel is not shown that it exists. The owner and administrators see every channel. A
-setting on a group applies to every channel in it, unless a channel has been given its own.
+Someone who cannot see a channel is not shown that it exists. The owner and administrators see every channel.
+
+**Who can write in it**
+
+- **Everyone who may send messages**, except anyone you hold to reading.
+- **Read-only**: only the roles and people you allow can write.
+
+Add roles or people with the dropdown, and set each to **Can write** or **Read-only**. Someone held to reading can
+still read and react, but cannot send messages, replies, posts or files there, and sees that in place of the
+message box. The owner and administrators can always write. In a voice channel this is about its chat; speaking is
+the **Speak** permission. A P2P channel has no such setting: what is written there never passes the server.
+
+A setting on a group applies to every channel in it, unless a channel has been given its own.
 
 ## Inviting people
 
