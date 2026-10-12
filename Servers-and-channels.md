@@ -133,7 +133,7 @@ the top. Delete it if you do not want one; make more the same way as any channel
 a calendar is never a P2P channel.
 
 Click a day to see what is on it. Everyone who can see the channel can read it. With the **Post events**
-permission, **Add an event** puts one on that day: a title, and a time and a note if it has them. A time is shown
+permission, **Add an event** puts one on that day: a title, and a time, a note and a colour if it has them. A time is shown
 to each person in their own time zone. A day holds at most 25 events.
 
 To begin with only the owner and the Admin role can post events; give **Post events** to a role to let others.

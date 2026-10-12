@@ -324,10 +324,11 @@ Something on a calendar channel. `day` is the day it is on, as year-month-day. `
 | `createdAt` | time |  |
 | `editedAt` | time, or null |  |
 | `participants` | list of [EventParticipantDto](#eventparticipantdto), or null | The people on its list: those asked along, and those who said whether they are coming. |
+| `color` | text, or null | The colour it is shown in, as #rrggbb; null for none. |
 
 ### CalendarEventRequest
 
-An event to post, or what one is to become. Title 1 to 100 characters; Day as year-month-day; Note and At if it has them.
+An event to post, or what one is to become. Title 1 to 100 characters; Day as year-month-day; Note, At and a colour (#rrggbb) if it has them.
 
 | Field | Type | |
 |---|---|---|
@@ -335,6 +336,7 @@ An event to post, or what one is to become. Title 1 to 100 characters; Day as ye
 | `note` | text, or null |  |
 | `day` | text |  |
 | `at` | time, or null |  |
+| `color` | text, or null |  |
 
 ### ChannelDto
 
@@ -878,6 +880,7 @@ An event of a calendar as it was when someone posted it into a channel. It is no
 | `note` | text, or null |  |
 | `day` | text | The day it is on, as year-month-day. |
 | `at` | time, or null | The moment it starts, or null for one with no time. |
+| `color` | text, or null |  |
 
 ### ReactionDto
 
