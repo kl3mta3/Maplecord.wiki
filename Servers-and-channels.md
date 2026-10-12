@@ -82,9 +82,9 @@ Someone who has just joined is also taken to the welcome channel first, whether 
 Click the server's name, then **Create channel** or **Create category**. You need the **Manage channels**
 permission.
 
-Choose the kind:
+Choose the **Type**:
 
-| Kind | What it is |
+| Type | What it is |
 |---|---|
 | **# Text** | Ordinary chat. |
 | **☰ Forum** | A list of posts with titles; each has its own thread. |
@@ -140,6 +140,25 @@ To begin with only the owner and the Admin role can post events; give **Post eve
 Whoever posted an event can remove it, and change it while they may still post events. So can anyone with
 **Manage messages** in that channel.
 
+**Saying whether you are coming.** Open a day and each event has four buttons: ✅ coming, ❌ not coming, 🤷 not
+sure, and 😠 "why did you invite me to this?". Press one to answer, press it again to take your answer back.
+Everyone who can see the calendar can answer, and sees who answered what.
+
+**Asking people along.** Whoever may change an event can press **Add participant** and pick members who can see
+the calendar. Each is told at once if their app is open, and otherwise when they next open it; the calendar shows
+a count until they answer. Bots are not asked along. An event's list holds 200 people.
+
+**Posting an event.** Right-click an event (or press **Post or link…**) for:
+
+- **Post to channels…**: pick up to 5 text channels you can write in. Each gets a card with the event, and
+  everyone sees its time in their own time zone. **Open in the calendar** on the card goes to the event.
+- **Create a forum post…**: the same card as a post of its own in a forum, under the event's title.
+- **Create a link**: copies a link to the event. Whoever follows it sees the event only if they can see that
+  calendar; the page the link opens says nothing about the event.
+
+Posting needs the **Share events** permission. What was posted is the event as it was then: if the event changes,
+post it again.
+
 ### P2P channels
 
 If you hold the **Create P2P channels** permission and the server is private, the same dialog has a tick box,
@@ -177,8 +196,8 @@ out roles below your own highest one.
 **@everyone** is the baseline every member has. The server's owner has every permission and does not use roles.
 
 The member list shows whoever is online under their highest role, highest role first. Someone online with no role
-of their own is under **Online**, bots that are online have a group of their own, and everyone who is offline is in
-one group at the bottom.
+of their own is under **Online**, bots have a group of their own whether they are online or not, and every person who is
+offline is in one group at the bottom.
 
 ### Permissions
 
@@ -190,6 +209,7 @@ one group at the bottom.
 | Manage messages | Delete other people's messages, and the results of rolls, flips and rock paper scissors |
 | Start rolls | Rolls, need/greed, flips, rock paper scissors, dice |
 | Post events | Put events on a calendar channel |
+| Share events | Post an event from a calendar into text channels and forums they can write in |
 | Join voice | |
 | Speak | |
 | Stream | Share a screen or camera |
@@ -209,6 +229,9 @@ one group at the bottom.
 | Stream in P2P channels | Share a screen or camera in a P2P channel (also needs Stream) |
 | Wear the server tag | Show this server's tag beside their name |
 | Administrator | Every permission, and sees every channel |
+
+In **Server settings**, **Roles**, the permissions are grouped: General, Text, Voice, Calendar, P2P, Moderation
+and Server.
 
 What the three starting roles have:
 

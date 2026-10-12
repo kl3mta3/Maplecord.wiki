@@ -148,7 +148,8 @@ The answer is the message that was posted, with status `201`. The body can hold:
 It follows the same rules as posting from the app: the bot needs **Send messages** in that channel, and it does not
 work in a P2P channel. To find a channel's ID, read `GET /api/guilds`: each server there lists its channels.
 
-A bot may post 10 messages in any 10 seconds this way. Past that the answer is `429` with a `Retry-After` header.
+A bot may post 10 messages in any 10 seconds, counting what it does on the live connection too. Past that the
+answer is `429` with a `Retry-After` header.
 
 ## Reading
 
@@ -410,8 +411,7 @@ Limits: 15 webhooks a channel, and 30 posts a minute for each webhook. Past that
 | What | Limit | When you pass it |
 |---|---|---|
 | Requests | 600 a minute for each bot | `429`, with a `Retry-After` header saying how many seconds to wait |
-| Posting, editing, reacting, pinning and voting over the live connection, together | 10 in any 10 seconds for the bot, however many connections it has open | The call fails with "You are doing that too fast" |
-| Posting with one request | 10 in any 10 seconds, counted apart from the above | `429`, with a `Retry-After` header |
+| Posting with a request, and posting, editing, reacting, pinning and voting over the live connection, all together | 10 in any 10 seconds for the bot, however many connections it has open | A request gets `429`, with a `Retry-After` header; a call fails with "You are doing that too fast" |
 | Other calls on the live connection | 800 in any 10 seconds on each connection | The same |
 | Uploads | An hourly allowance for each account, and a largest file size the server sets | `429` or `413` |
 | One message over the live connection | 128 KB | |

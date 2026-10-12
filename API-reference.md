@@ -21,8 +21,7 @@ Every request, call, event and field a bot can use. For a walk through making a 
 | What | Limit | Past it |
 |---|---|---|
 | Requests | 600 a minute for each bot | `429` with a `Retry-After` header |
-| Posting with a request | 10 in any 10 seconds | `429` with a `Retry-After` header |
-| Posting, editing, reacting, pinning and voting over the live connection, together | 10 in any 10 seconds | The call fails: "You are doing that too fast" |
+| Posting with a request, and posting, editing, reacting, pinning and voting over the live connection, all together | 10 in any 10 seconds | A request gets `429` with a `Retry-After` header; a call fails: "You are doing that too fast" |
 | Other calls on the live connection | 800 in any 10 seconds | The same |
 | A webhook | 30 posts a minute | `429` |
 | One message over the live connection | 128 KB | |
@@ -65,6 +64,10 @@ A calendar is a kind of channel with events on its days. A day is written year-m
 | `GET /api/channels/{channelId}/events` | The events from the day `from` to the day `to`, 100 days at most. | **View channels** |  | list of [CalendarEventDto](#calendareventdto) |
 | `POST /api/channels/{channelId}/events` | Puts an event on a day. `at` is the moment it starts, or null for one with no time. A day holds at most 25. | **Post events** | [CalendarEventRequest](#calendareventrequest) | [CalendarEventDto](#calendareventdto) |
 | `PATCH /api/events/{eventId}` | Changes an event: the bot's own while it may still post events there, or anyone's with **Manage messages**. |  | [CalendarEventRequest](#calendareventrequest) | [CalendarEventDto](#calendareventdto) |
+| `GET /api/events/{eventId}` | One event, with the people on its list. Answers `404` to anyone who cannot see its calendar. |  |  | [CalendarEventDto](#calendareventdto) |
+| `POST /api/events/{eventId}/post` | Posts the event into 1 to 5 text channels or forums the bot can write in: a message in each, carrying the event as it is now (see `event` on [MessageDto](#messagedto)). In a forum it is a post under the event's title. Each counts as a message posted. | **Share events** | [PostEventRequest](#posteventrequest) | list of [MessageDto](#messagedto) |
+| `POST /api/events/{eventId}/invited` | Asks members along who can see the calendar, 25 at most at once. By whoever may change the event. A bot is not asked along. |  | [InviteToEventRequest](#invitetoeventrequest) | [CalendarEventDto](#calendareventdto) |
+| `DELETE /api/events/{eventId}/invited/{whoId}` | Takes someone off the event's list, whatever they had answered. By whoever may change the event. |  |  | [CalendarEventDto](#calendareventdto) |
 | `DELETE /api/events/{eventId}` | Takes an event off: the bot's own, or anyone's with **Manage messages**. Answers `204`. |  |  |  |
 
 ### Posting
@@ -73,7 +76,7 @@ Editing, deleting, reacting and pinning are done over the live connection, furth
 
 | Request | What it does | Needs | Body | Answer |
 |---|---|---|---|---|
-| `POST /api/channels/{channelId}/messages` | Posts a message: plain, an answer, in a thread, a post in a forum or gallery, or a poll. Answers `201` with the message. At most 10 in any 10 seconds. | **Send messages** | [SendMessageRequest](#sendmessagerequest) | [MessageDto](#messagedto) |
+| `POST /api/channels/{channelId}/messages` | Posts a message: plain, an answer, in a thread, a post in a forum or gallery, or a poll. Answers `201` with the message. At most 10 in any 10 seconds, shared with what the bot does on the live connection. | **Send messages** | [SendMessageRequest](#sendmessagerequest) | [MessageDto](#messagedto) |
 | `POST /api/channels/{channelId}/attachments` | Uploads one picture, to be put on a message by passing its `id` in `attachmentIds`. A bot can post pictures and no other kind of file. Answers `201`. | **Attach files** | a file, as `multipart/form-data` | [AttachmentDto](#attachmentdto) |
 | `GET /api/uploads/settings` | The largest file the server takes, how many days it keeps files, and whether uploads are on. |  |  | `{ maxBytes, keepDays, enabled }` |
 
@@ -195,8 +198,9 @@ What the server sends. Register a handler by name. A bot is only sent events for
 | `MessagePinned` | A message was pinned at a moment, or (null) is no longer pinned. | `channelId`: ID; `messageId`: ID; `pinnedAt`: time, or null |
 | `ReactionChanged` | Someone added or took away a reaction. `count` is how many that emoji has on the message now. | `channelId`: ID; `messageId`: ID; `emoji`: text; `userId`: ID; `on`: true or false; `count`: number |
 | `PictureReactionChanged` | The same for one picture of a gallery post. | `channelId`: ID; `messageId`: ID; `attachmentId`: ID; `emoji`: text; `userId`: ID; `on`: true or false; `count`: number |
-| `CalendarEventChanged` | An event was put on a calendar, or one was changed. | `calendarEvent`: [CalendarEventDto](#calendareventdto) |
+| `CalendarEventChanged` | An event was put on a calendar, or one was changed, or someone answered it or was asked along. | `calendarEvent`: [CalendarEventDto](#calendareventdto) |
 | `CalendarEventDeleted` | An event was taken off a calendar. | `channelId`: ID; `eventId`: ID |
+| `EventInvited` | Sent to a person who was just asked along to an event. A bot is never asked. | `calendarEvent`: [CalendarEventDto](#calendareventdto) |
 | `PollChanged` | Someone voted, or the poll was closed: what they picked, the votes each choice has, and how many people voted. | `channelId`: ID; `messageId`: ID; `userId`: ID; `theirs`: list of number; `counts`: list of number; `voters`: number; `closed`: true or false |
 | `Typing` | Someone is typing. | `channelId`: ID; `userId`: ID; `username`: text |
 
@@ -319,6 +323,7 @@ Something on a calendar channel. `day` is the day it is on, as year-month-day. `
 | `at` | time, or null |  |
 | `createdAt` | time |  |
 | `editedAt` | time, or null |  |
+| `participants` | list of [EventParticipantDto](#eventparticipantdto), or null | The people on its list: those asked along, and those who said whether they are coming. |
 
 ### CalendarEventRequest
 
@@ -491,6 +496,14 @@ Delivered to the bot when a user invokes one of its commands. Token authorizes e
 | `createdBy` | text, or null | Who made it, by the name they show. Only filled in when a server's invites are listed. |
 | `createdById` | ID, or null |  |
 
+### InviteToEventRequest
+
+The people to ask along to an event: members who can see its calendar, 25 at most at once.
+
+| Field | Type | |
+|---|---|---|
+| `userIds` | list of ID |  |
+
 ### MediaItemDto
 
 One picture or video of a channel, and the message it is on (and the thread that message is in, if it is in one).
@@ -560,6 +573,15 @@ Role is a legacy summary (Owner / Admin / Moderator / Member) derived from the m
 | `reactions` | list of [ReactionDto](#reactiondto), or null | Who reacted with what. `mine` is about whoever asked for the message. |
 | `poll` | [PollDto](#polldto), or null |  |
 | `buttons` | list of [ButtonDto](#buttondto), or null | Buttons under a bot's message. Pressing one tells the bot who pressed which. |
+| `event` | [PostedEventDto](#postedeventdto), or null | On a message that is an event posted from a calendar: the event as it was when it was posted. An app draws this as a card, with the time in its own time zone, in place of the message's text (which says the same in plain words, with the time in UTC, for anything that does not know about cards). |
+
+### PostEventRequest
+
+The text channels to post an event into: one to five of them.
+
+| Field | Type | |
+|---|---|---|
+| `channelIds` | list of ID |  |
 
 ### PostRequest
 
@@ -799,6 +821,17 @@ One of a bot's commands, and the rule of its own a server has given it, if any (
 | `value` | text |  |
 | `inline` | true or false |  |
 
+### EventParticipantDto
+
+Someone on an event's list. `invitedById` is who asked them along; null for someone who answered without being asked.
+
+| Field | Type | |
+|---|---|---|
+| `userId` | ID |  |
+| `name` | text |  |
+| `answer` | [EventAnswer](#eventanswer) |  |
+| `invitedById` | ID, or null |  |
+
 ### FileOfferDto
 
 A file someone is offering to send straight from their app to whoever asks, without it being stored on the server. `available` is true while the sender's app is connected with the file. An offer that is not available comes back when the sender's app does, unless it was `withdrawn`.
@@ -832,6 +865,19 @@ A poll on a message. `mine` on an option, and the counts, are as of when the mes
 | `closesAt` | time, or null |  |
 | `voters` | number |  |
 | `closed` | true or false |  |
+
+### PostedEventDto
+
+An event of a calendar as it was when someone posted it into a channel. It is not kept up afterwards: if the event is changed or taken off the calendar, what was posted stays as it was.
+
+| Field | Type | |
+|---|---|---|
+| `eventId` | ID |  |
+| `calendarId` | ID | The calendar channel it is on. |
+| `title` | text |  |
+| `note` | text, or null |  |
+| `day` | text | The day it is on, as year-month-day. |
+| `at` | time, or null | The moment it starts, or null for one with no time. |
 
 ### ReactionDto
 
@@ -963,6 +1009,16 @@ The numbers that stand for each kind.
 | 4 | Channel |  |
 | 5 | Number |  |
 
+### EventAnswer
+
+| Number | Name | |
+|---|---|---|
+| 0 | Invited |  |
+| 1 | Going |  |
+| 2 | NotGoing |  |
+| 3 | Unsure |  |
+| 4 | WhyMe |  |
+
 ### GuildRole
 
 | Number | Name | |
@@ -1041,4 +1097,5 @@ A set of permissions is one number: the sum of the numbers below for each permis
 | 2097152 | Wear the server tag | WearTag |
 | 4194304 | Move members | MoveMembers |
 | 8388608 | Post events | PostEvents |
+| 16777216 | Share events | ShareEvents |
 | 1073741824 | Administrator | Administrator |
