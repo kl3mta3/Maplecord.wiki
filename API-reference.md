@@ -66,7 +66,8 @@ A calendar is a kind of channel with events on its days. A day is written year-m
 | `PATCH /api/events/{eventId}` | Changes an event: the bot's own while it may still post events there, or anyone's with **Manage messages**. |  | [CalendarEventRequest](#calendareventrequest) | [CalendarEventDto](#calendareventdto) |
 | `GET /api/events/{eventId}` | One event, with the people on its list. Answers `404` to anyone who cannot see its calendar. |  |  | [CalendarEventDto](#calendareventdto) |
 | `POST /api/events/{eventId}/post` | Posts the event into 1 to 5 text channels or forums the bot can write in: a message in each, carrying the event as it is now (see `event` on [MessageDto](#messagedto)). In a forum it is a post under the event's title. Each counts as a message posted. | **Share events** | [PostEventRequest](#posteventrequest) | list of [MessageDto](#messagedto) |
-| `POST /api/events/{eventId}/invited` | Asks members along who can see the calendar, 25 at most at once. By whoever may change the event. A bot is not asked along. |  | [InviteToEventRequest](#invitetoeventrequest) | [CalendarEventDto](#calendareventdto) |
+| `PUT /api/events/{eventId}/audience` | Says who an event is for: open to all, or invite only (then only the people on its list and members of the roles given may answer). Up to 20 roles. By whoever may change the event. |  | [EventAudienceRequest](#eventaudiencerequest) | [CalendarEventDto](#calendareventdto) |
+| `POST /api/events/{eventId}/invited` | Adds members who can see the calendar to the list of the event, 25 at most at once; each is told they were invited. By whoever may change the event. A bot cannot be added. |  | [InviteToEventRequest](#invitetoeventrequest) | [CalendarEventDto](#calendareventdto) |
 | `DELETE /api/events/{eventId}/invited/{whoId}` | Takes someone off the event's list, whatever they had answered. By whoever may change the event. |  |  | [CalendarEventDto](#calendareventdto) |
 | `DELETE /api/events/{eventId}` | Takes an event off: the bot's own, or anyone's with **Manage messages**. Answers `204`. |  |  |  |
 
@@ -325,6 +326,8 @@ Something on a calendar channel. `day` is the day it is on, as year-month-day. `
 | `editedAt` | time, or null |  |
 | `participants` | list of [EventParticipantDto](#eventparticipantdto), or null | The people on its list: those asked along, and those who said whether they are coming. |
 | `color` | text, or null | The colour it is shown in, as #rrggbb; null for none. |
+| `inviteOnly` | true or false | False: anyone who can see the calendar may answer. True: only the people on its list and members of `roleIds` may. |
+| `roleIds` | list of ID, or null | The roles added to it. Everyone with one of them counts as invited. |
 
 ### CalendarEventRequest
 
@@ -421,6 +424,15 @@ A rich card attached to a message (webhooks and, later, bots). Color is 0xRRGGBB
 | `fields` | list of [EmbedFieldDto](#embedfielddto), or null |  |
 | `imageUrl` | text, or null |  |
 | `footer` | text, or null |  |
+
+### EventAudienceRequest
+
+Who an event is for: open to all or invite only, and the roles added to it (20 at most).
+
+| Field | Type | |
+|---|---|---|
+| `inviteOnly` | true or false |  |
+| `roleIds` | list of ID, or null |  |
 
 ### GuildDto
 

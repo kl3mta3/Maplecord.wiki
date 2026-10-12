@@ -19,6 +19,8 @@ can post with [one request](#posting-with-one-request) without staying connected
 2. Type a name and press **Create bot**.
 3. Copy the **Token** and the **Signing secret** now. They are not shown again. Also copy the **Bot ID**.
 
+When you make a bot, its ID, token and signing secret come up by themselves first, each with a **Copy** button.
+
 The token is the bot's password. Keep it out of your code and out of anywhere public. If it leaks, press
 **New token**: the old token and signing secret stop working at once.
 

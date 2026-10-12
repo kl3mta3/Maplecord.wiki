@@ -142,11 +142,17 @@ Whoever posted an event can remove it, and change it while they may still post e
 
 **Saying whether you are coming.** Open a day and each event has four buttons: ✅ coming, ❌ not coming, 🤷 not
 sure, and 😠 "why did you invite me to this?". Press one to answer, press it again to take your answer back.
-Everyone who can see the calendar can answer, and sees who answered what.
+Everyone who can see the calendar sees who answered what.
 
-**Asking people along.** Whoever may change an event can press **Add participant** and pick members who can see
-the calendar. Each is told at once if their app is open, and otherwise when they next open it; the calendar shows
-a count until they answer. Bots are not asked along. An event's list holds 200 people.
+**Who an event is for.** Whoever may edit an event can press **Add participant**:
+
+- **Open to all** or **Invite only**. Open, anyone who can see the calendar can answer. Invite only, the answer
+  buttons work for the people added, for everyone with a role added, and for whoever posted the event. Everyone
+  still sees the event.
+- **Roles**: add up to 20. Everyone with one of them counts as invited. They are not told one by one.
+- **People**: pick members who can see the calendar, 25 at once. Each is told they were invited, at once if their
+  app is open and otherwise when they next open it, and the calendar shows a count until they answer. Bots cannot
+  be added. An event's list holds 200 people.
 
 **Posting an event.** Right-click an event (or press **Post or link…**) for:
 
