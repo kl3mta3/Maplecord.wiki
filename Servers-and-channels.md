@@ -105,6 +105,10 @@ it at most once every second and a half.
 A web address in a message can be pressed and opens in your browser. Nothing is loaded from it until you press it:
 there are no previews.
 
+**Community polls.** Now and then whoever runs Maplecord asks everyone a few questions about features. A new poll
+comes up once. Answer it, or choose **Not now**; an answer cannot be changed. The latest poll is also under
+Settings, App. Only accounts that existed when a poll opened can answer it.
+
 **Very large servers.** In a server with more than 1,000 members the member list starts with the people who are
 online, the bots and the owner. **Show more people** at the bottom reads the rest a hundred at a time, and
 **Find a member** above the list finds anyone by the start of their name. Server settings → Members has the same

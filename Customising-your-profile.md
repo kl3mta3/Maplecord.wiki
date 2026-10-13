@@ -27,8 +27,7 @@ you press **Save changes**.
 | **Banner color** | A colour for the top of your card, used when you have no banner picture. Pick a preset or any colour. | |
 | **Banner picture** | PNG, JPEG, WebP or an animated GIF. | 4 MB |
 | **Name font** | Default, Script, Pixel, Sci-fi, Fantasy, Comic, Spooky, Marker, Rounded, Terminal or Blackletter. | |
-| **Name color** | The colour of your name. In a server, a role's colour takes its place. | |
-| **Second color** | Appears once you have a name colour. It turns your name into a gradient of the two. | |
+| **Name effect** | How your name is drawn: Solid, Gradient, Neon, Toon, Pop, Gummy, Prism, Outline, Shadow, Glitch, Chrome, Aurora or Shimmer. The list shows each one on your own name. Under it are that effect's colours, an angle for the ones that have a direction, and ready-made sets of colours. In a server, a role's colour takes its place. | |
 | **Avatar decoration** | An animation drawn around your picture. | |
 | **Server tag** | A server's tag to wear beside your name. | |
 | **Profile effect** | An animation that plays over your profile card. | |

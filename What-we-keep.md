@@ -20,6 +20,9 @@ for each.
 ## How long
 
 - **Uploaded files** are cleared off the server after 30 days. The message stays, and says a file was there.
+- **When you were last online** is kept, the latest time only. Whoever runs the server can see it; nobody else can.
+- **Your answers to a community poll** are kept so you cannot answer twice and can see them again. Whoever runs the
+  server sees the totals, not who answered what.
 - **Events on a calendar** are taken off 24 months after their day, with the answers to them, unless whoever runs
   the server set another length. Upcoming events are never taken off.
 - **Profile pictures, banners and your own animations** are replaced when you upload a new one; the old file is

@@ -240,7 +240,7 @@ What the server sends. Register a handler by name. A bot is only sent events for
 
 The connection is the same one the app uses, so a bot may also be sent events that are about people, not bots: rolls, friends, calls, files sent between people, P2P channels and notices from whoever runs the server. A bot can leave these without a handler.
 
-`DirectTextPeerJoined`, `DirectTextPeerLeft`, `DirectTextSignalReceived`, `DirectTextClosed`, `RollStarted`, `RollUpdated`, `RollEnded`, `RollStats`, `RpsStarted`, `RpsUpdated`, `RpsEnded`, `FriendRequest`, `FriendAccepted`, `FriendRemoved`, `FriendPresence`, `DmOpened`, `FileRequested`, `FileSealOffered`, `FileSignalReceived`, `FileOfferEnded`, `FileOfferResumed`, `ServerNotice`, `SystemMessage`, `ConnectionsChanged`
+`CommunityPollOpened`, `DirectTextPeerJoined`, `DirectTextPeerLeft`, `DirectTextSignalReceived`, `DirectTextClosed`, `RollStarted`, `RollUpdated`, `RollEnded`, `RollStats`, `RpsStarted`, `RpsUpdated`, `RpsEnded`, `FriendRequest`, `FriendAccepted`, `FriendRemoved`, `FriendPresence`, `DmOpened`, `FileRequested`, `FileSealOffered`, `FileSignalReceived`, `FileOfferEnded`, `FileOfferResumed`, `ServerNotice`, `SystemMessage`, `ConnectionsChanged`
 
 ## Shapes
 
@@ -561,6 +561,7 @@ Role is a legacy summary (Owner / Admin / Moderator / Member) derived from the m
 | `tag` | [TagDto](#tagdto), or null |  |
 | `directBot` | true or false | A P2P bot: it is only in the P2P channels it was let into, and is shown in no other. |
 | `idle` | true or false | Online and idle. Only filled in on whole-server listings; changes arrive as PresenceIdle. |
+| `nameEffect` | text, or null | How their name is drawn beyond its colours. |
 
 ### MemberLookupRequest
 
@@ -738,6 +739,7 @@ A user as they appear wherever they are shown. `username` is the name they regis
 | `nameColor2` | text, or null |  |
 | `decoration` | text, or null |  |
 | `tag` | [TagDto](#tagdto), or null | The server tag they wear beside their name, if any. |
+| `nameEffect` | text, or null | How their name is drawn beyond its colours; null = plain, or a gradient if they picked two colours. |
 
 ### VoiceMuteRequest
 
