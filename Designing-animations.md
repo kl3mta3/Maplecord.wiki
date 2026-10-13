@@ -10,7 +10,7 @@ looks right. To put the finished file on your profile, see [Customising your pro
 | Profile picture | PNG, JPEG or WebP, or an animated GIF | 2 MB |
 | Banner | PNG, JPEG or WebP, or an animated GIF | 4 MB |
 | Decoration around your picture | Lottie (`.json` or `.lottie`) | 50 KB |
-| Profile effect, played over your profile card | Lottie (`.json` or `.lottie`) | 50 KB |
+| Profile effect, played over your profile card | Lottie (`.json` or `.lottie`) | 100 KB |
 
 You can also wear one of the decorations and effects Maplecord offers, and change their colours. Your own uploads
 keep the colours you made them with.
@@ -39,13 +39,18 @@ held to what is light and safe to draw.
 
 - **Format:** `.json`, or `.lottie` (the same animation packed small). If a `.lottie` holds several animations, the
   first one is used.
-- **Size:** up to 50 KB as uploaded. Inside a `.lottie`, the animation may be up to 512 KB once unpacked.
+- **Size:** a decoration up to 50 KB as uploaded, an effect up to 100 KB. Inside a `.lottie`, the animation may be
+  up to 100 KB once unpacked for a decoration and 512 KB for an effect. A decoration is held tighter because it is
+  on every picture of you in a list.
 - **Speed and length:** 1 to 60 frames a second, and up to 30 seconds before it repeats. It loops.
 - **Drawn shapes only.** Shape layers, solid colour layers, null layers and precompositions are fine. Pictures, text
   and fonts, sound and video are refused.
 - **No expressions.** An animation that runs script is refused.
 - **Not too heavy:** at most 100 layers counting the ones inside precompositions, and a repeater may make at most 40
   copies.
+- **What it draws at once:** every layer and every shape is counted, a repeated shape once for each copy and a
+  precomposition once for each layer that uses it. A decoration may draw up to 250 and an effect up to 600. A file
+  over that is refused and told its count.
 - **Canvas:** between 16 and 4096 on each side. It is drawn to fit, so the shape matters, not the pixel count.
 
 If a file is refused, the app tells you which rule it broke.
@@ -85,7 +90,7 @@ that sits around the picture, a wash of colour, or a logo in the middle do not.
 The app checks these three coverage rules itself before uploading, by drawing your file on a card, and says which
 one failed and by how much.
 
-## Getting under 50 KB
+## Getting under the size limit
 
 - Export as `.lottie` where your tool offers it; it is the same animation, packed.
 - Use fewer keyframes and let easing do the work.

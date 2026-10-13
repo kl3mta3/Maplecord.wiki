@@ -27,7 +27,7 @@ you press **Save changes**.
 | **Banner color** | A colour for the top of your card, used when you have no banner picture. Pick a preset or any colour. | |
 | **Banner picture** | PNG, JPEG, WebP or an animated GIF. | 4 MB |
 | **Name font** | Default, Script, Pixel, Sci-fi, Fantasy, Comic, Spooky, Marker, Rounded, Terminal or Blackletter. | |
-| **Name effect** | How your name is drawn: Solid, Gradient, Neon, Toon, Pop, Gummy, Prism, Outline, Shadow, Glitch, Chrome, Aurora or Shimmer. The list shows each one on your own name. Under it are that effect's colours, an angle for the ones that have a direction, and ready-made sets of colours. In a server, a role's colour takes its place. | |
+| **Name effect** | How your name is drawn: Solid, Gradient, Neon, Toon, Pop, Jelly, Spectrum, Outline, Shadow, Glitch, Chrome, Aurora or Shimmer. Neon, Pop, Jelly, Spectrum, Glitch, Chrome, Aurora and Shimmer move: all the time on your profile, and in a chat or a member list while the pointer is on the name. The list shows each one on your own name. Under it are that effect's colours, an angle for the ones that have a direction, and ready-made sets of colours. In a server, a role's colour takes its place. | |
 | **Avatar decoration** | An animation drawn around your picture. | |
 | **Server tag** | A server's tag to wear beside your name. | |
 | **Profile effect** | An animation that plays over your profile card. | |
@@ -47,7 +47,8 @@ The short version of the rules for your own:
 
 - A decoration is square. An effect is the shape of a profile card, 300 × 420, or tick **Fill and crop** to use
   another shape.
-- Up to 50 KB, and made of drawn shapes only: no pictures, text, sound or video.
+- A decoration can be up to 50 KB and an effect up to 100 KB, made of drawn shapes only: no pictures, text, sound
+  or video.
 - An effect has no background, hides at most 35% of the card at once, and leaves nothing sitting over your picture
   and name.
 
