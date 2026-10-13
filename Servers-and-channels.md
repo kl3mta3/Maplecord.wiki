@@ -105,6 +105,17 @@ it at most once every second and a half.
 A web address in a message can be pressed and opens in your browser. Nothing is loaded from it until you press it:
 there are no previews.
 
+**Very large servers.** In a server with more than 1,000 members the member list starts with the people who are
+online, the bots and the owner. **Show more people** at the bottom reads the rest a hundred at a time, and
+**Find a member** above the list finds anyone by the start of their name. Server settings → Members has the same
+box. Whoever runs the Maplecord server can set another number than 1,000.
+
+**Writing in Markdown.** A forum post and an event's note can be written as plain text or as Markdown. Tick
+**Markdown** above the box and buttons appear for bold, italic, headings, lists, quotes, code and links;
+**Preview** shows how it will be drawn, and **Import .md** puts the text of a file from your computer in the box.
+Tables work too. A picture written in Markdown is shown as a link to press, and anything that looks like HTML is
+shown as the text it is. Ordinary chat messages are always shown exactly as typed.
+
 In a gallery, a post can be reacted to as a whole. Open it, and each of its pictures can be reacted to by itself as
 well. (In a P2P gallery, only the post as a whole.)
 
@@ -135,6 +146,9 @@ a calendar is never a P2P channel.
 Click a day to see what is on it. Everyone who can see the channel can read it. With the **Post events**
 permission, **Add an event** puts one on that day: a title, and a time, a note and a colour if it has them. A time is shown
 to each person in their own time zone. A day holds at most 25 events.
+
+An event stays on its calendar for 24 months after its day, unless whoever runs the server set another length.
+Upcoming events are never taken off.
 
 To begin with only the owner and the Admin role can post events; give **Post events** to a role to let others.
 Whoever posted an event can remove it, and change it while they may still post events. So can anyone with

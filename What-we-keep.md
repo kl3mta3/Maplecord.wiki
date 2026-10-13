@@ -20,6 +20,8 @@ for each.
 ## How long
 
 - **Uploaded files** are cleared off the server after 30 days. The message stays, and says a file was there.
+- **Events on a calendar** are taken off 24 months after their day, with the answers to them, unless whoever runs
+  the server set another length. Upcoming events are never taken off.
 - **Profile pictures, banners and your own animations** are replaced when you upload a new one; the old file is
   deleted.
 - **Everything else** is kept until you remove it or delete your account.

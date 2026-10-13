@@ -38,6 +38,8 @@ Looking up the bot itself and the servers it is in.
 | `GET /api/me` | The bot's own account. |  |  | [UserDto](#userdto) |
 | `GET /api/guilds` | Every server the bot is in, each with its channels, members and roles. Channels are limited to the ones the bot may see. |  |  | list of [GuildSummaryDto](#guildsummarydto) |
 | `GET /api/guilds/{guildId}` | One server, the same way. |  |  | [GuildSummaryDto](#guildsummarydto) |
+| `GET /api/guilds/{guildId}/members` | The members of a server in order of username, 50 at a time unless `limit` says otherwise (100 at most). `after` takes the `next` of the page before. With `q`, only members whose username, name or nickname starts with it. Needed for a server whose `membersPartial` is true, which is sent only the members who are online; works on any server. |  |  | [MemberPageDto](#memberpagedto) |
+| `POST /api/guilds/{guildId}/members/lookup` | Particular members by their ids, 100 at most at once. Ids that are not members are left out. |  | [MemberLookupRequest](#memberlookuprequest) | list of [MemberDto](#memberdto) |
 | `GET /api/guilds/{guildId}/roles` | That server's roles. |  |  | list of [RoleDto](#roledto) |
 | `POST /api/guilds/{guildId}/leave` | The bot leaves the server. |  |  |  |
 
@@ -218,7 +220,7 @@ What the server sends. Register a handler by name. A bot is only sent events for
 |---|---|---|
 | `MemberJoined` | Someone joined a server the bot is in. | `guildId`: ID; `member`: [MemberDto](#memberdto) |
 | `MemberLeft` | Someone left, or was removed. | `guildId`: ID; `userId`: ID |
-| `MemberUpdated` | A member's roles or nickname changed. | `guildId`: ID; `member`: [MemberDto](#memberdto) |
+| `MemberUpdated` | A member's roles or nickname changed. In a server whose `membersPartial` is true it is also sent when a member comes online, just before MemberPresence, because that member may not have been sent before. | `guildId`: ID; `member`: [MemberDto](#memberdto) |
 | `MemberPresence` | A member came online or went offline. | `guildId`: ID; `userId`: ID; `online`: true or false |
 | `PresenceStatus` | Someone switched "do not disturb" on or off. | `userId`: ID; `dnd`: true or false |
 | `PresenceIdle` | Someone became idle, or stopped being. | `userId`: ID; `idle`: true or false |
@@ -327,6 +329,7 @@ Something on a calendar channel. `day` is the day it is on, as year-month-day. `
 | `participants` | list of [EventParticipantDto](#eventparticipantdto), or null | The people on its list: those asked along, and those who said whether they are coming. |
 | `color` | text, or null | The colour it is shown in, as #rrggbb; null for none. |
 | `inviteOnly` | true or false | False: anyone who can see the calendar may answer. True: only the people on its list and members of `roleIds` may. |
+| `noteMarkdown` | true or false | The note is Markdown. |
 | `roleIds` | list of ID, or null | The roles added to it. Everyone with one of them counts as invited. |
 
 ### CalendarEventRequest
@@ -340,6 +343,7 @@ An event to post, or what one is to become. Title 1 to 100 characters; Day as ye
 | `day` | text |  |
 | `at` | time, or null |  |
 | `color` | text, or null |  |
+| `noteMarkdown` | true or false |  |
 
 ### ChannelDto
 
@@ -466,6 +470,8 @@ Everything the client needs to render one guild in the sidebar. Channels are alr
 | `roles` | list of [RoleDto](#roledto), or null |  |
 | `myPermissions` | number |  |
 | `voice` | map of ID to list of [VoiceParticipantDto](#voiceparticipantdto), or null | Who is currently in each voice channel (channel id → participants), so channels can be previewed before joining. |
+| `memberCount` | number | How many members the server has. |
+| `membersPartial` | true or false | True for a server with a great many members: `members` is then the people who are there (online or in a voice channel), its bots, its owner and yourself, and not everyone. The rest are read a page at a time. |
 
 ### InteractionDto
 
@@ -556,6 +562,21 @@ Role is a legacy summary (Owner / Admin / Moderator / Member) derived from the m
 | `directBot` | true or false | A P2P bot: it is only in the P2P channels it was let into, and is shown in no other. |
 | `idle` | true or false | Online and idle. Only filled in on whole-server listings; changes arrive as PresenceIdle. |
 
+### MemberLookupRequest
+
+| Field | Type | |
+|---|---|---|
+| `userIds` | list of ID |  |
+
+### MemberPageDto
+
+Some of a server's members, in order of their username. `next` is what to ask for the following page with; null when there are no more.
+
+| Field | Type | |
+|---|---|---|
+| `members` | list of [MemberDto](#memberdto) |  |
+| `next` | text, or null |  |
+
 ### MessageDto
 
 | Field | Type | |
@@ -588,6 +609,7 @@ Role is a legacy summary (Owner / Admin / Moderator / Member) derived from the m
 | `poll` | [PollDto](#polldto), or null |  |
 | `buttons` | list of [ButtonDto](#buttondto), or null | Buttons under a bot's message. Pressing one tells the bot who pressed which. |
 | `event` | [PostedEventDto](#postedeventdto), or null | On a message that is an event posted from a calendar: the event as it was when it was posted. An app draws this as a card, with the time in its own time zone, in place of the message's text (which says the same in plain words, with the time in UTC, for anything that does not know about cards). |
+| `markdown` | true or false | The text is Markdown: apps draw its headings, lists, emphasis and links. Only a post in a forum can be. |
 
 ### PostEventRequest
 
@@ -611,6 +633,7 @@ Everything a message can be sent with. A reply names the message it answers; a m
 | `title` | text, or null |  |
 | `poll` | [NewPollDto](#newpolldto), or null |  |
 | `buttons` | list of [ButtonDto](#buttondto), or null | Up to five buttons under the message. Only a bot's message can have them. |
+| `markdown` | true or false | On a post in a forum: its text is Markdown, and apps draw it so. Ignored anywhere else. |
 
 ### QrDto
 
@@ -656,6 +679,7 @@ A message posted with a plain request: what PostRequest holds, without the chann
 | `title` | text, or null |  |
 | `poll` | [NewPollDto](#newpolldto), or null |  |
 | `buttons` | list of [ButtonDto](#buttondto), or null | Up to five buttons under the message. Only a bot's message can have them. |
+| `markdown` | true or false |  |
 
 ### SetMemberRolesRequest
 
@@ -893,6 +917,7 @@ An event of a calendar as it was when someone posted it into a channel. It is no
 | `day` | text | The day it is on, as year-month-day. |
 | `at` | time, or null | The moment it starts, or null for one with no time. |
 | `color` | text, or null |  |
+| `noteMarkdown` | true or false |  |
 
 ### ReactionDto
 

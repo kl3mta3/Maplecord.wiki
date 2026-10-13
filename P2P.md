@@ -28,6 +28,13 @@ So P2P is for people you trust. That is why it has to be chosen three times over
 - **Files of any size** between friends, straight from one computer to the other.
 - **Higher stream quality.** A server can allow more in P2P channels and calls, 1080p at 60 frames a second for
   example, because the traffic is not on a relay.
+- **Test your connection.** In the share dialog, **Test connection** shows how far away each relay is, your
+  download and upload speed, and about how many viewers that upload carries in a P2P channel. One speed test every
+  3 minutes.
+- **Streams with several viewers.** From the third viewer on, a stream in a P2P channel is sent at the quality its
+  sharer chose and up to two smaller ones, and each viewer gets the best their connection takes. Right-click a
+  stream you are watching to choose the most you want: a stream shared at 60 frames a second can also be had at 30.
+  Works when the sharer uses the desktop app or Chrome.
 
 ## How it works
 
