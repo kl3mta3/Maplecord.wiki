@@ -37,7 +37,9 @@ permission in that server to see it. It has five tabs:
 
 - **Overview**: the icon (PNG, JPEG, GIF or WebP, up to 2 MB), the name, who can join, a description and up to five
   topics for the list of public servers, the server tag, and the welcome channel. The owner can also choose not to
-  be shown as the owner in the member list: their highest role is shown under their name instead.
+  be shown as the owner in the member list: their highest role is shown under their name instead. The owner can
+  give themselves roles like anyone (Members tab), which only changes how they look: an owner can do everything
+  whatever roles they have. Only the owner chooses the owner's roles.
 - **Roles**
 - **Members**
 - **Webhooks**
