@@ -120,6 +120,9 @@ There are two halves, and most bots use both.
   SignalR connection to `/hubs/chat`, with the access token `bot:<token>`. Microsoft publishes SignalR client
   libraries for JavaScript, .NET and Java, and there are others for more languages. After connecting, and after
   every reconnect, call `Ready` before anything else.
+  A Maplecord that is full keeps new arrivals in line, bots included. The three libraries below wait for you and
+  tell you how many are ahead. On a connection of your own, ask `QueuePlace` before `Ready`: see the
+  [API reference](API-reference).
 
 A message can be posted either way: with one request, or over the live connection. Editing, deleting and reacting
 are done over the live connection.

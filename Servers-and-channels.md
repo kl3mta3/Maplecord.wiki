@@ -11,7 +11,7 @@ private channels, invites and server tags.
 3. Give it a name and choose who can join:
    - **Public**: listed for everyone to find and join. This is what is picked unless you change it. A public server
      cannot have P2P channels.
-   - **Private**: only people with an invite.
+   - **Private**: only people with an invite. A private server stays private: it can never be made public later.
 4. For a private server, choose the kind:
    - **Standard**: voice and video go through the relay. Nobody sees anyone's IP address.
    - **Hybrid**: text is kept by the server. Voice and video are P2P: people in the voice channel connect straight
@@ -36,7 +36,8 @@ Click the server's name at the top of the channel list and choose **Server setti
 permission in that server to see it. It has five tabs:
 
 - **Overview**: the icon (PNG, JPEG, GIF or WebP, up to 2 MB), the name, who can join, a description and up to five
-  topics for the list of public servers, the server tag, and the welcome channel.
+  topics for the list of public servers, the server tag, and the welcome channel. The owner can also choose not to
+  be shown as the owner in the member list: their highest role is shown under their name instead.
 - **Roles**
 - **Members**
 - **Webhooks**
@@ -151,6 +152,9 @@ Click a day to see what is on it. Everyone who can see the channel can read it. 
 permission, **Add an event** puts one on that day: a title, and a time, a note and a colour if it has them. A time is shown
 to each person in their own time zone. A day holds at most 25 events.
 
+Someone with **Manage channels** can give a calendar a background: right-click it, then **Background**. Everyone
+who can see the calendar sees it.
+
 An event stays on its calendar for 24 months after its day, unless whoever runs the server set another length.
 Upcoming events are never taken off.
 
@@ -205,7 +209,7 @@ Things to know before you make one:
 - A voice channel can: right-click it and choose **Make it a P2P channel** or **Make it a relayed channel**.
   Everyone in the call is taken out of it when you do.
 - A forum cannot be a P2P channel.
-- A public server cannot have P2P channels, and a server with P2P channels cannot be made public.
+- A public server cannot have P2P channels. A private server, P2P channels or not, can never be made public.
 
 P2P channels are shown in italics with a **P2P** tag. [P2P](P2P) explains what all of this means.
 

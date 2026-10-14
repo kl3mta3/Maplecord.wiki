@@ -20,6 +20,8 @@ for each.
 ## How long
 
 - **Uploaded files** are cleared off the server after 30 days. The message stays, and says a file was there.
+- **A link to an uploaded file stops working within two days.** The app gets a new one by itself for anyone who can
+  still see the channel. A link copied out of Maplecord, or kept by someone who has since left, goes dead.
 - **When you were last online** is kept, the latest time only. Whoever runs the server can see it; nobody else can.
 - **Your answers to a community poll** are kept so you cannot answer twice and can see them again. Whoever runs the
   server sees the totals, not who answered what.

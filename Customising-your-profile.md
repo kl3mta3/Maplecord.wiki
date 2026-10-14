@@ -77,6 +77,15 @@ A nickname is what you are called in one server only.
 
 It can be up to 32 characters. Leave it empty to go back to your display name.
 
+In the same box, **Hide my role color on this server** keeps your name in your own color and effect there,
+instead of the color of your role. Everyone in that server sees it that way.
+
+## Your colours
+
+**Settings**, then **Appearance**: pick one of the themes, or **Custom** to make your own. Custom starts from the
+theme you had and lets you change each of its colours: window, panels, boxes, raised parts, borders, text, quiet
+text and both accents. If the text gets hard to read on your colours, it says so. Themes are kept on your device only.
+
 ## Status
 
 **Settings**, then **Status & privacy**, or click your name at the bottom left:

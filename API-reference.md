@@ -80,6 +80,7 @@ Editing, deleting, reacting and pinning are done over the live connection, furth
 | Request | What it does | Needs | Body | Answer |
 |---|---|---|---|---|
 | `POST /api/channels/{channelId}/messages` | Posts a message: plain, an answer, in a thread, a post in a forum or gallery, or a poll. Answers `201` with the message. At most 10 in any 10 seconds, shared with what the bot does on the live connection. | **Send messages** | [SendMessageRequest](#sendmessagerequest) | [MessageDto](#messagedto) |
+| `GET /api/attachments/{attachmentId}/link` | A new address for a file on a message. The `url` of an attachment is good for a day or two (its `ex` says until when, in seconds since 1970) and is refused after that; ask here for a new one. | **View channels** |  | { url } |
 | `POST /api/channels/{channelId}/attachments` | Uploads one picture, to be put on a message by passing its `id` in `attachmentIds`. A bot can post pictures and no other kind of file. Answers `201`. | **Attach files** | a file, as `multipart/form-data` | [AttachmentDto](#attachmentdto) |
 | `GET /api/uploads/settings` | The largest file the server takes, how many days it keeps files, and whether uploads are on. |  |  | `{ maxBytes, keepDays, enabled }` |
 
@@ -168,6 +169,7 @@ What a bot can call. A call that is refused fails with the reason as its message
 
 | Call | What it does | Answer |
 |---|---|---|
+| `QueuePlace()` | Where this connection stands in the line to get in, when the server is full; null when it is in. Ask it before Ready: on a connection that is waiting nothing else is answered, and plain requests are answered 503. When Admitted arrives, connect afresh. | [QueuePlaceDto](#queueplacedto), or null |
 | `Ready()` | Call this first, and again after every reconnect. It is answered once the server has finished taking the connection in. |  |
 | `SendMessage(channelId, content, attachmentIds)` | Posts a message. `attachmentIds` may be null. `channelId`: ID; `content`: text; `attachmentIds`: list of ID, or null. | [MessageDto](#messagedto) |
 | `Post(request)` | Posts with more choices: an answer, a thread, a titled post, a poll. `request`: [PostRequest](#postrequest). | [MessageDto](#messagedto) |
@@ -218,6 +220,8 @@ What the server sends. Register a handler by name. A bot is only sent events for
 
 | Event | When | It carries |
 |---|---|---|
+| `QueueMoved` | Only on a connection that is waiting to get in: the line moved, and this is the ticket now at its front. | `head`: number |
+| `Admitted` | Only on a connection that was waiting: there is room now. Connect afresh. |  |
 | `MemberJoined` | Someone joined a server the bot is in. | `guildId`: ID; `member`: [MemberDto](#memberdto) |
 | `MemberLeft` | Someone left, or was removed. | `guildId`: ID; `userId`: ID |
 | `MemberUpdated` | A member's roles or nickname changed. In a server whose `membersPartial` is true it is also sent when a member comes online, just before MemberPresence, because that member may not have been sent before. | `guildId`: ID; `member`: [MemberDto](#memberdto) |
@@ -360,6 +364,7 @@ An event to post, or what one is to become. Title 1 to 100 characters; Day as ye
 | `overrides` | list of [ChannelOverrideDto](#channeloverridedto), or null |  |
 | `directSince` | time, or null |  |
 | `bots` | list of ID, or null | The P2P bots (their accounts) let into this channel. Null when whatever sent this was not about them: an app then keeps what it knew. |
+| `background` | text, or null | A calendar's background: one of Backgrounds, which ship with the apps; null for none. |
 
 ### CommandDefinition
 
@@ -457,6 +462,7 @@ Who an event is for: open to all or invite only, and the roles added to it (20 a
 | `welcomeChannelId` | ID, or null | The text channel a line is posted in when someone joins, and whether one is posted. |
 | `welcomeMessages` | true or false |  |
 | `fullP2P` | true or false | A full P2P server: every channel in it is a P2P channel, and stays one. Fixed when the server is made. |
+| `hideOwnerRole` | true or false | The owner is not labelled "Owner" in the member list: they are shown under their highest role, like anyone. Who owns the server is still OwnerId. |
 
 ### GuildSummaryDto
 
@@ -562,6 +568,7 @@ Role is a legacy summary (Owner / Admin / Moderator / Member) derived from the m
 | `directBot` | true or false | A P2P bot: it is only in the P2P channels it was let into, and is shown in no other. |
 | `idle` | true or false | Online and idle. Only filled in on whole-server listings; changes arrive as PresenceIdle. |
 | `nameEffect` | text, or null | How their name is drawn beyond its colours. |
+| `hideRoleColor` | true or false | Their own choice, in this server: their name is drawn in their own colours here, and not in the colour of their role. |
 
 ### MemberLookupRequest
 
@@ -645,6 +652,15 @@ A QR code as its squares: Size rows of Size, '1' for a dark one, with no margin 
 | `size` | number |  |
 | `modules` | text |  |
 
+### QueuePlaceDto
+
+A place in the line to get in, when this Maplecord is full: this person's ticket, and the ticket at the front. Tickets are handed out in order, so the difference is roughly how many are ahead.
+
+| Field | Type | |
+|---|---|---|
+| `ticket` | number |  |
+| `head` | number |  |
+
 ### RoleDto
 
 | Field | Type | |
@@ -695,6 +711,7 @@ A member's name on one server only. Null or empty removes it, so their display n
 | Field | Type | |
 |---|---|---|
 | `nickname` | text, or null |  |
+| `hideRoleColor` | true or false, or null | Only for one's own name; null leaves it as it is. See HideRoleColor. |
 
 ### UpdateChannelRequest
 
@@ -706,6 +723,7 @@ Direct: true makes a voice channel P2P, false makes it relayed again, null leave
 | `parentId` | ID, or null |  |
 | `position` | number, or null |  |
 | `direct` | true or false, or null |  |
+| `background` | text, or null | Only for a calendar: one of Backgrounds, or "" for none. Null leaves it as it is. |
 
 ### UpdateRoleRequest
 

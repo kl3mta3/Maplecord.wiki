@@ -29,4 +29,7 @@ Maplecord never asks for a password.
 Download it from [maplecord.app](https://maplecord.app), or press "Open in your browser" there. On a phone it can be
 added to the home screen.
 
+If Maplecord is full when you open it, the app says so and shows roughly how many people are ahead of you. You are
+let in as soon as there is room. Keep the app open to keep your place.
+
 The app is open source: [github.com/kl3mta3/Maplecord](https://github.com/kl3mta3/Maplecord).
