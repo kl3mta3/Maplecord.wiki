@@ -27,7 +27,11 @@ Maplecord never asks for a password.
 ## Getting the app
 
 Download it from [maplecord.app](https://maplecord.app), or press "Open in your browser" there. On a phone it can be
-added to the home screen.
+added to the home screen. On a phone or tablet, hold your finger on a person, a channel or a server to
+open the menu a right-click opens on a computer.
+
+If there is a **Support** button at the top right, it shows what running Maplecord costs and how to help. Payments
+happen on the sites it links to, never in Maplecord.
 
 If Maplecord is full when you open it, the app says so and shows roughly how many people are ahead of you. You are
 let in as soon as there is room. Keep the app open to keep your place.
