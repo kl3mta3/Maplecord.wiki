@@ -110,7 +110,7 @@ there are no previews.
 
 **Community polls.** Now and then whoever runs Maplecord asks everyone a few questions about features. A new poll
 comes up once. Answer it, or choose **Not now**; an answer cannot be changed. The latest poll is also under
-Settings, App. Only accounts that existed when a poll opened can answer it.
+Settings, App. Only accounts that existed when a poll opened can answer it. Tap an answer's picture to see it larger.
 
 **Very large servers.** In a server with more than 1,000 members the member list starts with the people who are
 online, the bots and the owner. **Show more people** at the bottom reads the rest a hundred at a time, and
@@ -135,6 +135,13 @@ another device, a moderator disconnected you, or the channel changed kind.
 
 While you are sharing a screen or camera, a soft rising note means someone started watching it, and a falling one
 means someone stopped.
+
+If your connection to Maplecord drops for a moment while you are in a voice channel, you keep your place and the
+call carries on; after 15 seconds without it, you are taken out of the channel. (Not in a P2P channel or a call.)
+
+If sound keeps dropping out, tick **Record how calls go** under **Settings**, **Voice & audio**. A small ⚠ appears
+beside **Voice connected**: press it right after you hear a dropout. Then **Copy voice report** and send it to whoever
+is looking into it. It holds the last ten minutes while the app is open, on your device only, and no addresses.
 
 ### Moving someone to another voice channel
 

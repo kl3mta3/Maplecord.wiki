@@ -50,6 +50,7 @@ No ads. No trackers. The app loads nothing from anyone but the Maplecord server 
   so they still show after the server has cleared them.
 - The history of P2P channels you are in, encrypted.
 - Settings that belong to the device: sound, theme, which microphone, and so on.
+- If you switch it on, a voice report: the last ten minutes of how your calls went, held only while the app is open.
 
 ## What whoever runs the server can do
 
