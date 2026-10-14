@@ -86,6 +86,14 @@ instead of the color of your role. Everyone in that server sees it that way.
 theme you had and lets you change each of its colours: window, panels, boxes, raised parts, borders, text, quiet
 text and both accents. If the text gets hard to read on your colours, it says so. Themes are kept on your device only.
 
+**Copy theme code** puts the theme you are using on the clipboard as a short code of letters and digits. Paste a
+code into **Paste a theme code** on another device, or give it to a friend, and **Use it** makes that theme your
+Custom one. A code that was cut short or mistyped is refused.
+
+Under **Saved themes** you can keep up to 30 themes on a device, each under a name: type a name and **Save** keeps
+the theme you are using. **Use** puts one back, **Copy** copies its code, and saving under a name that is already
+there replaces it.
+
 ## Status
 
 **Settings**, then **Status & privacy**, or click your name at the bottom left:
