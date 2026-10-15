@@ -70,6 +70,12 @@ No ads. No trackers. The app loads nothing from anyone but the Maplecord server 
   someone else.
 - **P2P channels are not kept on the server**, so there is nothing of them to read there. Anyone who connects to a
   P2P channel, an admin on a visit included, is handed its history by the apps already connected, as any member is.
+- **Have pictures checked as they are posted somewhere public.** A model on the Maplecord server looks at each
+  picture posted in a public server, and at each profile picture, banner, nameplate, server icon and banner, emoji
+  and sticker, as it is uploaded. Nothing is sent anywhere for it. One it is very sure is explicit is refused, and
+  you are told why; one it is fairly sure of goes up and is flagged for a person to look at. Pictures in direct
+  messages, private servers and P2P channels are never looked at. Your app checks a picture first too, before
+  sending it somewhere public. Both can be wrong.
 - **Have public pictures and sounds checked.** They can give a checking tool a link to
   look over what everyone can see: profile pictures, banners and nameplates, people's own decorations and effects,
   server icons and banners, and emojis, stickers and sounds. Never messages, or files in messages. The tool can only
