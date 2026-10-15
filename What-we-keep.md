@@ -57,6 +57,9 @@ No ads. No trackers. The app loads nothing from anyone but the Maplecord server 
   so they still show after the server has cleared them.
 - The history of P2P channels you are in, encrypted.
 - Settings that belong to the device: sound, theme, which microphone, and so on.
+- Whether a picture in a message may be explicit. With **Blur pictures that may be explicit** on (Settings, Status &
+  privacy; on unless you switch it off), each picture is looked at by a model inside the app before it is shown, and
+  one that may be explicit stays blurred until you click it. Nothing is sent anywhere for it.
 - If you switch it on, a voice report: the last ten minutes of how your calls went, held only while the app is open.
 
 ## What whoever runs the server can do
@@ -67,7 +70,7 @@ No ads. No trackers. The app loads nothing from anyone but the Maplecord server 
   someone else.
 - **P2P channels are not kept on the server**, so there is nothing of them to read there. Anyone who connects to a
   P2P channel, an admin on a visit included, is handed its history by the apps already connected, as any member is.
-- **Have public pictures and sounds checked.** They can give an outside checking tool, such as an AI, a link to
+- **Have public pictures and sounds checked.** They can give a checking tool a link to
   look over what everyone can see: profile pictures, banners and nameplates, people's own decorations and effects,
   server icons and banners, and emojis, stickers and sounds. Never messages, or files in messages. The tool can only
   flag something; a person decides what happens. Something flagged as sexualising a child is taken down at once and
