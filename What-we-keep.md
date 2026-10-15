@@ -80,9 +80,17 @@ No ads. No trackers. The app loads nothing from anyone but the Maplecord server 
   look over what everyone can see: profile pictures, banners and nameplates, people's own decorations and effects,
   server icons and banners, and emojis, stickers and sounds. Never messages, or files in messages. The tool can only
   flag something; a person decides what happens. Something flagged as sexualising a child is taken down at once and
-  set aside to be reported.
+  set aside to be reported. A picture removed after a flag is kept out of sight for 30 days (whoever runs the
+  server can change the number), in case removing it was a mistake, and then deleted.
+- **See what you report.** You can report a picture, or a person, to whoever runs the server. They see what you
+  chose and wrote, who you are, and the picture you reported, even one from a direct message or a private server.
+  Whoever you report is not told who reported them. Nothing in P2P channels can be reported this way: the server
+  does not have it.
 - **Put an account right.** They can change a username, remove a display name or a nickname, and set the email
-  address an account is written to. They can also suspend or delete an account.
+  address an account is written to. They can also suspend an account for some days or until they restore it,
+  stop it uploading pictures, keep it out of public servers, or delete it. When a picture of yours is removed, or
+  something is done to your account, you are emailed what and why (with the picture, if it was one; nothing is sent
+  about anything taken down for child safety), never who reported it.
 
 ## Leaving
 
