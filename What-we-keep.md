@@ -26,7 +26,9 @@ your email address so they can reply.
 
 ## How long
 
-- **Uploaded files** are cleared off the server after 30 days. The message stays, and says a file was there.
+- **Uploaded files** are cleared off the server after a number of days that whoever runs it sets (30 to begin with;
+  it can also be never). The message stays, and says a file was there. The server's privacy page,
+  [maplecord.app/privacy](https://maplecord.app/privacy), always shows the number in force.
 - **A link to an uploaded file stops working within two days.** The app gets a new one by itself for anyone who can
   still see the channel. A link copied out of Maplecord, or kept by someone who has since left, goes dead.
 - **When you were last online** is kept, the latest time only. Whoever runs the server can see it; nobody else can.
@@ -80,8 +82,8 @@ No ads. No trackers. The app loads nothing from anyone but the Maplecord server 
   look over what everyone can see: profile pictures, banners and nameplates, people's own decorations and effects,
   server icons and banners, and emojis, stickers and sounds. Never messages, or files in messages. The tool can only
   flag something; a person decides what happens. Something flagged as sexualising a child is taken down at once and
-  set aside to be reported. A picture removed after a flag is kept out of sight for 30 days (whoever runs the
-  server can change the number), in case removing it was a mistake, and then deleted.
+  set aside to be reported. A picture removed after a flag is kept out of sight for a number of days whoever runs
+  the server sets (shown on its privacy page), in case removing it was a mistake, and then deleted.
 - **See what you report.** You can report a picture, or a person, to whoever runs the server. They see what you
   chose and wrote, who you are, and the picture you reported, even one from a direct message or a private server.
   Whoever you report is not told who reported them. Nothing in P2P channels can be reported this way: the server
