@@ -54,12 +54,12 @@ No ads. No trackers. The app loads nothing from anyone but the Maplecord server 
 ## What stays on your own device
 
 - The desktop app keeps its own copy of pictures and videos it has shown, up to 2 GB with the oldest removed first,
-  so they still show after the server has cleared them.
+  so they still show after the server has cleared them. A picture the moderators removed is deleted from it too.
 - The history of P2P channels you are in, encrypted.
 - Settings that belong to the device: sound, theme, which microphone, and so on.
-- Whether a picture in a message may be explicit. With **Blur pictures that may be explicit** on (Settings, Status &
+- Whether a picture in a message may be explicit or revealing. With **Blur pictures that may be explicit or revealing** on (Settings, Status &
   privacy; on unless you switch it off), each picture is looked at by a model inside the app before it is shown, and
-  one that may be explicit stays blurred until you click it. Nothing is sent anywhere for it.
+  one that may be explicit or revealing (swimwear and underwear too) stays blurred until you click it. Nothing is sent anywhere for it.
 - If you switch it on, a voice report: the last ten minutes of how your calls went, held only while the app is open.
 
 ## What whoever runs the server can do
