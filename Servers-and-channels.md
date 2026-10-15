@@ -33,9 +33,10 @@ If P2P is new to you, read [P2P](P2P) before choosing Hybrid or Full P2P.
 ## Server settings
 
 Click the server's name at the top of the channel list and choose **Server settings**. You need a managing
-permission in that server to see it. It has five tabs:
+permission in that server to see it. It has six tabs:
 
-- **Overview**: the icon (PNG, JPEG, GIF or WebP, up to 2 MB), the name, who can join, a description and up to five
+- **Overview**: the icon (PNG, JPEG, GIF or WebP, up to 2 MB), a banner shown over the top of the channel list
+  (the same kinds, moving or not, up to 4 MB; about 960 × 540 looks best), the name, who can join, a description and up to five
   topics for the list of public servers, the server tag, and the welcome channel. The owner can also choose not to
   be shown as the owner in the member list: their highest role is shown under their name instead. The owner can
   give themselves roles like anyone (Members tab), which only changes how they look: an owner can do everything
@@ -44,6 +45,7 @@ permission in that server to see it. It has five tabs:
 - **Members**
 - **Webhooks**
 - **Bots**
+- **Emojis & sounds**: the server's custom emojis, stickers and soundboard sounds. See below.
 
 ### Which bots a server takes
 
@@ -67,6 +69,36 @@ What you set under **All of its commands** applies to every command of that bot.
 - For an ordinary bot these are its slash commands, and the server holds people to what you set.
 - For a P2P bot these are the commands people type to it. What is typed to a P2P bot never passes through the
   server, so the bot is told what you set and applies it itself. It only shows commands the bot has listed.
+
+### Emojis, stickers and sounds
+
+These are only there when whoever runs the Maplecord has switched them on.
+
+Under **Emojis & sounds**, anyone with **Manage emojis, stickers and sounds** can upload new ones, add ones from
+their own library, and take them off. Everything you upload is yours: it is kept once in your library (Settings,
+**Emojis & sounds**) and counts there, whichever servers it is on.
+
+- **Emojis**: PNG, JPEG, GIF or WebP, moving or not. Type `:name:` or pick one with **+**, **Emojis**. Up to 250
+  in a server, 150 in your library.
+- **Stickers**: a bigger picture sent as a message of its own. Up to 60 in a server, 50 in your library.
+- **Sounds**: any sound file. Its first 5 seconds are kept, set to the same loudness as every other sound. Up to
+  48 in a server, 50 in your library.
+
+The owner, or anyone with **Manage server**, decides whether members may also use emojis and stickers from outside
+the server: their own library, and those of the other servers they are in. A private server allows that unless
+it is switched off; a public one does not unless it is switched on. Direct messages always allow it. Custom emojis
+and stickers are not offered in P2P channels.
+
+**The soundboard.** In a voice channel of the server, the soundboard button beside the camera button plays one of
+the server's sounds to everyone in the channel. It needs **Use the soundboard**. Sounds only ever play in the
+server they are on, and one person can play one every 3 seconds. Each listener sets how loud other people's sounds
+are, or mutes them, behind the speaker button in the soundboard.
+
+### Being featured
+
+A public server can be picked as the **server of the week** or the **daily pick** on the Maplecord website, which
+shows its name, icon, banner, description, topics and member count with a link to join. The owner is told when
+it is picked. To keep a server off the website, untick **Can be featured** under **Overview**.
 
 ### Welcoming people
 
@@ -265,6 +297,8 @@ offline is in one group at the bottom.
 | Use the relay in P2P channels | Connect through the relay there when a direct connection cannot be made, or to keep their address from the others. Without it, P2P channels are direct only |
 | Stream in P2P channels | Share a screen or camera in a P2P channel (also needs Stream) |
 | Wear the server tag | Show this server's tag beside their name |
+| Manage emojis, stickers and sounds | Add the server's own (new ones, or from their library) and take them off |
+| Use the soundboard | Play the server's sounds in its voice channels |
 | Administrator | Every permission, and sees every channel |
 
 In **Server settings**, **Roles**, the permissions are grouped: General, Text, Voice, Calendar, P2P, Moderation
@@ -273,7 +307,7 @@ and Server.
 What the three starting roles have:
 
 - **@everyone**: View channels, Send messages, Attach files, Start rolls, Join voice, Speak, Stream, Create invites,
-  Join P2P channels, Use the relay in P2P channels, Wear the server tag.
+  Join P2P channels, Use the relay in P2P channels, Wear the server tag, Use the soundboard.
 - **Moderator**: all of that, plus Manage messages, Kick, Ban, Mute and Disconnect members.
 - **Admin**: Administrator.
 

@@ -75,7 +75,7 @@ A calendar is a kind of channel with events on its days. A day is written year-m
 
 ### Posting
 
-Editing, deleting, reacting and pinning are done over the live connection, further down.
+Editing, deleting, reacting and pinning are done over the live connection, further down. Text can hold custom emoji of the server, written `<:name:id>`; each is checked as the message is sent, and one the bot may not use there is refused with the reason. A sticker is sent by itself, with `stickerId` and no text.
 
 | Request | What it does | Needs | Body | Answer |
 |---|---|---|---|---|
@@ -175,7 +175,7 @@ What a bot can call. A call that is refused fails with the reason as its message
 | `Post(request)` | Posts with more choices: an answer, a thread, a titled post, a poll. `request`: [PostRequest](#postrequest). | [MessageDto](#messagedto) |
 | `EditMessage(messageId, content, title)` | Edits one of the bot's own messages. `title` only matters for a post in a forum or gallery; pass null otherwise. `messageId`: ID; `content`: text; `title`: text, or null. |  |
 | `DeleteMessage(messageId)` | Deletes one of its own, or someone else's with **Manage messages**. `messageId`: ID. |  |
-| `React(messageId, emoji, on)` | Adds (`on` true) or removes a reaction. The emoji has to be one of `GET /api/reactions`. A message holds at most 20 different ones. `messageId`: ID; `emoji`: text; `on`: true or false. |  |
+| `React(messageId, emoji, on)` | Adds (`on` true) or removes a reaction. The emoji has to be one of `GET /api/reactions`, or a custom emoji written `<:name:id>` that may be used there. A message holds at most 20 different ones. `messageId`: ID; `emoji`: text; `on`: true or false. |  |
 | `ReactToPicture(attachmentId, emoji, on)` | The same for one picture of a gallery post, apart from the post as a whole. Not in a P2P gallery. `attachmentId`: ID; `emoji`: text; `on`: true or false. |  |
 | `Pin(messageId, on)` | Pins or unpins. Needs **Manage messages**. A channel holds at most 50 pins. `messageId`: ID; `on`: true or false. |  |
 | `Vote(messageId, options)` | Votes in a poll: the numbers of the choices picked, counting from 0. An empty list takes the vote back. `messageId`: ID; `options`: list of number. |  |
@@ -463,6 +463,9 @@ Who an event is for: open to all or invite only, and the roles added to it (20 a
 | `welcomeMessages` | true or false |  |
 | `fullP2P` | true or false | A full P2P server: every channel in it is a P2P channel, and stays one. Fixed when the server is made. |
 | `hideOwnerRole` | true or false | The owner is not labelled "Owner" in the member list: they are shown under their highest role, like anyone. Who owns the server is still OwnerId. |
+| `noFeature` | true or false | A public server whose owner chose that it is never picked as a featured server on the website. |
+| `bannerUrl` | text, or null | The picture over the top of its channel list, if it has one. |
+| `outsideExpressions` | true or false, or null | Whether members may use emojis and stickers from outside it (their own, and other servers'). Null: the usual, on for a private server and off for a public one. |
 
 ### GuildSummaryDto
 
@@ -569,6 +572,7 @@ Role is a legacy summary (Owner / Admin / Moderator / Member) derived from the m
 | `idle` | true or false | Online and idle. Only filled in on whole-server listings; changes arrive as PresenceIdle. |
 | `nameEffect` | text, or null | How their name is drawn beyond its colours. |
 | `hideRoleColor` | true or false | Their own choice, in this server: their name is drawn in their own colours here, and not in the colour of their role. |
+| `nameplate` | text, or null | What is drawn behind their name in lists (as on UserDto). |
 
 ### MemberLookupRequest
 
@@ -618,6 +622,7 @@ Some of a server's members, in order of their username. `next` is what to ask fo
 | `buttons` | list of [ButtonDto](#buttondto), or null | Buttons under a bot's message. Pressing one tells the bot who pressed which. |
 | `event` | [PostedEventDto](#postedeventdto), or null | On a message that is an event posted from a calendar: the event as it was when it was posted. An app draws this as a card, with the time in its own time zone, in place of the message's text (which says the same in plain words, with the time in UTC, for anything that does not know about cards). |
 | `markdown` | true or false | The text is Markdown: apps draw its headings, lists, emphasis and links. Only a post in a forum can be. |
+| `sticker` | [StickerDto](#stickerdto), or null | A message that is a sticker: which one. Its picture may since have been taken away. |
 
 ### PostEventRequest
 
@@ -642,6 +647,7 @@ Everything a message can be sent with. A reply names the message it answers; a m
 | `poll` | [NewPollDto](#newpolldto), or null |  |
 | `buttons` | list of [ButtonDto](#buttondto), or null | Up to five buttons under the message. Only a bot's message can have them. |
 | `markdown` | true or false | On a post in a forum: its text is Markdown, and apps draw it so. Ignored anywhere else. |
+| `stickerId` | ID, or null | A sticker: the message is that sticker, and nothing else. |
 
 ### QrDto
 
@@ -697,6 +703,7 @@ A message posted with a plain request: what PostRequest holds, without the chann
 | `poll` | [NewPollDto](#newpolldto), or null |  |
 | `buttons` | list of [ButtonDto](#buttondto), or null | Up to five buttons under the message. Only a bot's message can have them. |
 | `markdown` | true or false |  |
+| `stickerId` | ID, or null |  |
 
 ### SetMemberRolesRequest
 
@@ -758,6 +765,7 @@ A user as they appear wherever they are shown. `username` is the name they regis
 | `decoration` | text, or null |  |
 | `tag` | [TagDto](#tagdto), or null | The server tag they wear beside their name, if any. |
 | `nameEffect` | text, or null | How their name is drawn beyond its colours; null = plain, or a gradient if they picked two colours. |
+| `nameplate` | text, or null | What is drawn behind their name in lists: one of the set every app draws, by name (`aurora`, `ember`, `ocean`, …), or the path of their own picture on this server; null = none. |
 
 ### VoiceMuteRequest
 
@@ -988,6 +996,16 @@ WinnerIds has one entry for a clean win, several when a tie-break round follows,
 | `winningChoice` | [RpsChoice](#rpschoice), or null |  |
 | `replay` | true or false |  |
 
+### StickerDto
+
+A sticker on a message: its name, and where its picture is.
+
+| Field | Type | |
+|---|---|---|
+| `id` | ID |  |
+| `name` | text |  |
+| `url` | text |  |
+
 ### TagDto
 
 A server's tag as someone wears it: which server it is from, up to five letters or digits, and a symbol if it has one.
@@ -1158,4 +1176,6 @@ A set of permissions is one number: the sum of the numbers below for each permis
 | 4194304 | Move members | MoveMembers |
 | 8388608 | Post events | PostEvents |
 | 16777216 | Share events | ShareEvents |
+| 33554432 | Manage emojis, stickers and sounds | ManageExpressions |
+| 67108864 | Use the soundboard | UseSoundboard |
 | 1073741824 | Administrator | Administrator |

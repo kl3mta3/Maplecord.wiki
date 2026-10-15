@@ -29,6 +29,7 @@ you press **Save changes**.
 | **Name font** | Default, Script, Pixel, Sci-fi, Fantasy, Comic, Spooky, Marker, Rounded, Terminal or Blackletter. | |
 | **Name effect** | How your name is drawn: Solid, Gradient, Neon, Toon, Pop, Jelly, Spectrum, Outline, Shadow, Glitch, Chrome, Aurora or Shimmer. Neon, Pop, Jelly, Spectrum, Glitch, Chrome, Aurora and Shimmer move: all the time on your profile, and in a chat or a member list while the pointer is on the name. The list shows each one on your own name. Under it are that effect's colours, an angle for the ones that have a direction, and ready-made sets of colours. In a server, a role's colour takes its place. | |
 | **Avatar decoration** | An animation drawn around your picture. | |
+| **Nameplate** | Drawn behind your name in member lists, friends lists and conversation lists. See below. | |
 | **Server tag** | A server's tag to wear beside your name. | |
 | **Profile effect** | An animation that plays over your profile card. | |
 
@@ -56,6 +57,26 @@ The full rules and how to design for them are in [Designing animations and pictu
 file is refused, the app says which rule it broke.
 
 In lists, a decoration only moves while the pointer is on it. On your profile it always moves.
+
+## Nameplates
+
+A nameplate is drawn behind your name in member lists, friends lists and the list of conversations. It fades in from
+the left, so your name stays easy to read, and gets a little stronger while the pointer is on it.
+
+- **Maplecord's own.** Aurora, Ember, Ocean, Forest, Sunset, Galaxy, Sakura, Neon, Gold, Frost, Storm or Candy.
+  Pick one and press **Save changes**.
+- **Your own.** Press **Upload your own** under the nameplates and choose a PNG, JPEG, WebP or animated GIF, up to
+  256 KB. Wide works best, like 600 × 100; the left side fades out behind your name. It is worn as soon as it is
+  uploaded, and stays in the list as **Yours** if you pick another. **Remove yours** deletes it.
+
+The preview beside the editor shows how you look in a list.
+
+## Your emojis, stickers and sounds
+
+Settings, **Emojis & sounds** lists the custom emojis, stickers and sounds you uploaded, and how many servers each
+is on. You can rename one, or delete it: that takes it off every server it is on. New ones are uploaded in a
+server's settings (see [Servers and channels](Servers-and-channels)). This is only there when whoever runs the
+Maplecord has switched them on.
 
 ## Server tags
 

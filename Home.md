@@ -8,10 +8,10 @@ Maplecord never asks for a password.
 
 ## Using Maplecord
 
-- [Customising your profile](Customising-your-profile): names, colours, pictures, decorations, effects, server tags
-  and linked accounts.
-- [Servers and channels](Servers-and-channels): making a server, the kinds of channel, roles, private channels and
-  invites.
+- [Customising your profile](Customising-your-profile): names, colours, pictures, decorations, effects, nameplates,
+  server tags, your emojis and sounds, and linked accounts.
+- [Servers and channels](Servers-and-channels): making a server, banners, emojis, stickers and the soundboard, the
+  kinds of channel, roles, private channels and invites.
 - [P2P](P2P): what it is, how it works, what it costs you in privacy, and how to make P2P channels.
 - [What we keep, what we don't, and why](What-we-keep).
 
@@ -29,6 +29,14 @@ Maplecord never asks for a password.
 Download it from [maplecord.app](https://maplecord.app), or press "Open in your browser" there. On a phone it can be
 added to the home screen. On a phone or tablet, hold your finger on a person, a channel or a server to
 open the menu a right-click opens on a computer.
+
+Beside the message box, **+** opens everything besides typing: sending a file or a voice message, a poll, emojis and
+stickers, and between friends who both allow P2P, sending a file straight from your computer.
+
+**Sounds.** Overlay settings, **Customize sounds** picks, for each moment the app plays a sound (a win, a tie, a
+message arriving, and so on), the built-in sound or one of the soundboard sounds you can reach. In the desktop app
+you can also import a sound pack (a .zip of files named after the moments, like `win.wav`), download the built-in
+pack to start from, or delete a pack.
 
 If there is a **Support** button at the top right, it shows what running Maplecord costs and how to help. Payments
 happen on the sites it links to, never in Maplecord.

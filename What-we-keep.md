@@ -10,12 +10,19 @@ for each.
 |---|---|
 | **Your email address**, handed over by the service you sign in with | Account notices and support. Only whoever runs the server can see it. You can give a different address to be written to in Settings; the one from your sign-in is kept too. |
 | **Which service you signed in with**, and your account's ID there | So the same sign-in opens the same Maplecord account next time. If you add another way to sign in, the same is kept for that one. |
-| **Your profile**: names, about me, pronouns, colours, picture, banner, the decoration and effect you wear | So other people can see it, on every device. |
+| **Your profile**: names, about me, pronouns, colours, picture, banner, nameplate, the decoration and effect you wear | So other people can see it, on every device. |
 | **Your friends, the servers you are in, your roles and nicknames, and your settings that follow you** | These are what you will ask for again the next time you open the app, on any device. |
 | **Messages and files you post in ordinary channels and direct messages** | For every device you use, and for anyone who was offline when something was sent. Message text is encrypted where it is stored. |
 | **Accounts you link** (Settings, Connections): that account's name and ID | So its name can show on your profile. Both are encrypted, the server keeps no access to that account, and unlinking removes both. A Battle.net name is removed by itself after 30 days unless you link it again. |
 | **Your roll totals**: how many rolls, what they add up to, how many were a 100 or a 1, wins and losses | So they follow you to every device. Only you are shown them. |
 | **Your friend link** | So the address and QR code you handed out keep working until you make a new one. |
+| **Emojis, stickers and sounds you upload** | So they show in the servers they are on, and you can add them to others. Deleting one from your library deletes it everywhere. |
+
+Files are kept on the server's own disk or, if whoever runs it chooses, in a storage service such as Cloudflare R2.
+Either way your app only ever fetches them from the Maplecord server.
+
+A request sent with the form on maplecord.app is not kept on the server: it is emailed to whoever answers them, with
+your email address so they can reply.
 
 ## How long
 
@@ -27,7 +34,7 @@ for each.
   server sees the totals, not who answered what.
 - **Events on a calendar** are taken off 24 months after their day, with the answers to them, unless whoever runs
   the server set another length. Upcoming events are never taken off.
-- **Profile pictures, banners and your own animations** are replaced when you upload a new one; the old file is
+- **Profile pictures, banners, nameplates and your own animations** are replaced when you upload a new one; the old file is
   deleted.
 - **Everything else** is kept until you remove it or delete your account.
 
@@ -40,7 +47,7 @@ for each.
   server that carries them cannot hear or see them, and nothing is recorded.
 - **Anything posted in a P2P channel.** Messages and files there go straight between people's apps and are kept only
   on their own devices. See [P2P](P2P).
-- **Files sent straight to a friend** with the ⇄ button.
+- **Files sent straight to a friend** with **Send straight from your computer**.
 
 No ads. No trackers. The app loads nothing from anyone but the Maplecord server you are signed in to.
 
@@ -60,6 +67,11 @@ No ads. No trackers. The app loads nothing from anyone but the Maplecord server 
   someone else.
 - **P2P channels are not kept on the server**, so there is nothing of them to read there. Anyone who connects to a
   P2P channel, an admin on a visit included, is handed its history by the apps already connected, as any member is.
+- **Have public pictures and sounds checked.** They can give an outside checking tool, such as an AI, a link to
+  look over what everyone can see: profile pictures, banners and nameplates, people's own decorations and effects,
+  server icons and banners, and emojis, stickers and sounds. Never messages, or files in messages. The tool can only
+  flag something; a person decides what happens. Something flagged as sexualising a child is taken down at once and
+  set aside to be reported.
 - **Put an account right.** They can change a username, remove a display name or a nickname, and set the email
   address an account is written to. They can also suspend or delete an account.
 

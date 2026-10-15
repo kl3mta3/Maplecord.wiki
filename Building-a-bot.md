@@ -181,12 +181,14 @@ Call these on the live connection, for example `hub.invoke('Post', {...})`.
 | `Post({ channelId, content, attachmentIds, replyToId, threadId, title, poll })` | Posts with more choices: a reply, a message in a thread, a titled post in a forum or gallery, or a poll. Only `channelId` and `content` are needed. |
 | `EditMessage(messageId, content, title)` | Edits one of the bot's own messages |
 | `DeleteMessage(messageId)` | Deletes one of its own, or someone else's with **Manage messages** |
-| `React(messageId, emoji, on)` | Adds or removes a reaction |
+| `React(messageId, emoji, on)` | Adds or removes a reaction: one of `GET /api/reactions`, or one of the server's custom emoji written `<:name:id>` |
 | `Pin(messageId, on)` | Pins or unpins. Needs **Manage messages**. |
 | `SetTyping(channelId)` | Shows the bot as typing |
 | `RespondToInteraction(interactionId, token, { content, embeds, ephemeral, buttons, update })` | Answers a slash command or a button press |
 
 A message can be up to 4000 characters. Posting needs **Send messages** in that channel.
+
+Where custom emoji are switched on, text can hold one of the server's own, written `<:name:id>` (the ids are in the messages people send). One the bot may not use there is refused with the reason. A sticker is posted on its own: `Post({ channelId, stickerId })`, with no text.
 
 **To post a picture**, upload it first with `POST /api/channels/{channelId}/attachments` as `multipart/form-data`.
 The answer has an `id`; pass it in `attachmentIds`. This needs **Attach files**. A bot can post pictures and no
